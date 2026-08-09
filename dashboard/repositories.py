@@ -175,8 +175,9 @@ class JobRepository:
                     ORDER BY je.embedding <=> p.embedding
                     LIMIT 1
                 ) je_best ON TRUE
-                WHERE (%s IS NULL OR j.location ILIKE '%%' || %s || '%%')
-                  AND (NOT %s OR j.is_remote = TRUE)
+                WHERE ( %s::text IS NULL OR j.location ILIKE '%%' || 
+                    %s::text || '%%')
+                  AND (NOT %s::boolean OR j.is_remote = TRUE)
                   AND j.is_active = TRUE
                 ORDER BY
                     (0.70 * cs.semantic_score +

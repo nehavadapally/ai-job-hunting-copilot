@@ -123,6 +123,25 @@ class UserRepository:
             return profile
 
 
+    @staticmethod
+    def get_by_email(email: str) -> dict[str, Any] | None:
+        """Return a user by email address, case-insensitively."""
+        if not email or not email.strip():
+            return None
+
+        with connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT *
+                FROM users
+                WHERE LOWER(email) = LOWER(%s)
+                LIMIT 1
+                """,
+                (email.strip(),),
+            )
+            return cur.fetchone()
+
+
 class JobRepository:
     @staticmethod
     def search(
@@ -152,9 +171,9 @@ class JobRepository:
                        j.salary_min, j.salary_max, j.salary_currency,
                        j.url, LEFT(j.description, 2000) AS description,
                        j.requirements, j.tags, j.posted_at, j.fetched_at,
-                       ROUND(cs.semantic_score::numeric, 4) AS semantic_score,
+                       ROUND(cs.semantic_score::numeric, 4)::double precision AS semantic_score,
                        CASE WHEN p.embedding IS NULL THEN NULL
-                            ELSE ROUND((1 - (p.embedding <=> je_best.embedding))::numeric, 4)
+                            ELSE ROUND((1 - (p.embedding <=> je_best.embedding))::numeric, 4)::double precision
                        END AS profile_score,
                        CASE
                          WHEN j.salary_max IS NOT NULL AND p.salary_min IS NOT NULL
@@ -175,8 +194,9 @@ class JobRepository:
                     ORDER BY je.embedding <=> p.embedding
                     LIMIT 1
                 ) je_best ON TRUE
-                WHERE (%s IS NULL OR j.location ILIKE '%%' || %s || '%%')
-                  AND (NOT %s OR j.is_remote = TRUE)
+                WHERE ( %s::text IS NULL OR j.location ILIKE '%%' || 
+                    %s::text || '%%')
+                  AND (NOT %s::boolean OR j.is_remote = TRUE)
                   AND j.is_active = TRUE
                 ORDER BY
                     (0.70 * cs.semantic_score +
