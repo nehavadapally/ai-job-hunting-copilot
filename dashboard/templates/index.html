@@ -1,4 +1,3 @@
-\
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,67 +8,200 @@
     :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #f5f7fb; color: #172033; }
-    header { background: white; border-bottom: 1px solid #dce2ec; padding: 24px 5vw; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    header h1 { margin: 0 0 8px 0; font-size: 1.75rem; }
-    header .user-info { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; font-size: 0.875rem; color: #047857; }
+    header {
+      background: white;
+      border-bottom: 1px solid #dce2ec;
+      padding: 24px 5vw;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    .header-user { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .user-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: #047857;
+    }
     main { max-width: 900px; margin: 0 auto; padding: 32px 20px 48px; }
-    
-    /* Tab Navigation */
-    .tabs { display: flex; gap: 8px; border-bottom: 2px solid #e5e7eb; margin-bottom: 32px; overflow-x: auto; }
-    .tab { padding: 12px 20px; background: none; border: none; color: #647087; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    .tab {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      color: #647087;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
     .tab:hover { color: #2457d6; background: #f0f4ff; }
     .tab.active { color: #2457d6; border-bottom-color: #2457d6; }
     .tab-content { display: none; animation: fadeIn 0.3s; }
     .tab-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    
-    /* Cards */
-    .card { background: white; border: 1px solid #dce2ec; border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(20,30,55,.06); margin-bottom: 20px; }
-    .card h2 { margin: 0 0 8px 0; font-size: 1.25rem; }
-    .card .subtitle { color: #647087; font-size: 0.9rem; margin-bottom: 24px; }
-    
-    /* Form Grid */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: white;
+      border: 1px solid #dce2ec;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(20,30,55,.06);
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .subtitle, .muted { color: #647087; }
+    .card .subtitle { font-size: 0.9rem; margin-bottom: 24px; }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
     .form-grid.two-col { grid-template-columns: 1fr 1fr; }
-    @media (max-width: 640px) { .form-grid.two-col { grid-template-columns: 1fr; } }
-    
-    /* Form Elements */
+    @media (max-width: 640px) {
+      .form-grid.two-col { grid-template-columns: 1fr; }
+    }
     .form-group { margin-bottom: 18px; }
-    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #172033; }
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #172033;
+    }
     label.core::after { content: ' *'; color: #2457d6; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd3df; border-radius: 8px; font-size: 0.9rem; transition: all 0.2s; }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: #2457d6; box-shadow: 0 0 0 3px rgba(36,87,214,0.1); }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd3df;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #2457d6;
+      box-shadow: 0 0 0 3px rgba(36,87,214,0.1);
+    }
     textarea { min-height: 100px; resize: vertical; font-family: inherit; }
-    
-    /* Buttons */
     .button-group { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-    button { border: 0; border-radius: 8px; padding: 12px 24px; background: #2457d6; color: white; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
-    button:hover { background: #1e4bb8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(36,87,214,0.25); }
-    button:active { transform: translateY(0); }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 24px;
+      background: #2457d6;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #1e4bb8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(36,87,214,0.25);
+    }
     button.secondary { background: #f3f4f6; color: #374151; }
     button.secondary:hover { background: #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    
-    /* Status Messages */
+    button.small { padding: 7px 12px; font-size: 0.82rem; }
     .status { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 0.9rem; }
+    .status:empty { display: none; }
     .status.error { color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; }
     .status.success { color: #065f46; background: #f0fdf4; border: 1px solid #86efac; }
     .status.info { color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; }
-    
-    /* Jobs & Results */
-    .job { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
-    .job h3 { margin: 0 0 8px 0; font-size: 1.1rem; color: #172033; }
+    .job {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .job h3 { margin: 0 0 8px; font-size: 1.1rem; }
     .job .meta { color: #647087; font-size: 0.85rem; margin-bottom: 12px; }
     .job .description { color: #374151; line-height: 1.5; margin-bottom: 12px; }
     .job a { color: #2457d6; text-decoration: none; font-weight: 500; }
     .job a:hover { text-decoration: underline; }
-    .job pre { background: #f0f4ff; color: #172033; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.875rem; line-height: 1.6; border: 1px solid #bfdbfe; white-space: pre-wrap; font-family: inherit; }
-    
-    .required-note { color: #647087; font-size: 0.85rem; font-style: italic; padding: 12px; background: #f9fafb; border-radius: 6px; margin-bottom: 20px; }
+    .job pre {
+      background: #f0f4ff;
+      color: #172033;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      border: 1px solid #bfdbfe;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+    .match-summary {
+      margin: 12px 0;
+      padding: 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+    }
+    .match-summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .match-score { font-weight: 700; color: #065f46; }
+    .match-confidence {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      text-transform: capitalize;
+    }
+    .match-highlights {
+      margin: 8px 0 0 18px;
+      padding: 0;
+      color: #374151;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .record-grid { display: grid; gap: 16px; }
+    .record-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .inline-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .inline-fields .wide { grid-column: 1 / -1; }
+    .note-list { margin: 12px 0 0; padding-left: 20px; color: #374151; }
+    .note-panel { margin-top: 16px; padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .linked-records { display: grid; gap: 14px; margin-top: 18px; }
+    .linked-record-section { padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .linked-record-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .linked-record-header h4 { margin: 0; }
+    .linked-record-count { font-size: 0.8rem; color: #647087; }
+    .linked-record-item { margin-top: 10px; padding: 12px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .linked-record-item p { margin: 6px 0; }
+    .linked-record-section details { margin-top: 12px; }
+    .linked-record-section summary { cursor: pointer; color: #2457d6; font-weight: 600; }
+    .danger { background: #b91c1c; }
+    .danger:hover { background: #991b1b; }
+    @media (max-width: 640px) { .inline-fields { grid-template-columns: 1fr; } }
+
+    .required-note {
+      color: #647087;
+      font-size: 0.85rem;
+      font-style: italic;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
     .empty-state { text-align: center; padding: 48px 20px; color: #647087; }
-    .empty-state svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.3; }
-    
-    /* Auth Mode Toggle */
-    .mode-btn:hover { opacity: 0.9; }
     .auth-form { animation: fadeIn 0.3s; }
   </style>
 </head>
@@ -77,34 +209,33 @@
 <header>
   <h1>🎯 AI Job Hunting Copilot</h1>
   <p class="muted">Smart job matching powered by vector search and AI</p>
-  <div id="headerUserInfo" style="display:none; margin-top:12px;"></div>
+  <div id="headerUserInfo" class="header-user" style="display:none;">
+    <span id="headerUserLabel" class="user-info"></span>
+    <button class="secondary small" onclick="signOut()">Sign out</button>
+  </div>
 </header>
+
 <main>
-  <!-- Tab Navigation -->
   <div class="tabs">
     <button class="tab active" onclick="switchTab('setup')">👤 Setup</button>
-    <button class="tab" onclick="switchTab('profile')" id="profileTab">📝 Profile</button>
-    <button class="tab" onclick="switchTab('search')" id="searchTab">🔍 Search Jobs</button>
-    <button class="tab" onclick="switchTab('pipeline')" id="pipelineTab">📊 Pipeline</button>
+    <button class="tab" onclick="switchTab('profile')">📝 Profile</button>
+    <button class="tab" onclick="switchTab('search')">🔍 Search Jobs</button>
+    <button class="tab" onclick="switchTab('pipeline')">📊 Pipeline</button>
   </div>
 
-  <!-- Setup Tab -->
   <div id="setup" class="tab-content active">
     <div class="card">
       <h2>🎯 AI Job Hunting Copilot</h2>
       <p class="subtitle">Smart job matching powered by AI · Find your perfect role faster</p>
-      
-      <!-- Mode Toggle -->
-      <div style="display: flex; gap: 12px; margin-bottom: 32px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 4px; background: #f9fafb;">
-        <button id="newUserBtn" class="mode-btn active" onclick="switchAuthMode('new')" style="flex: 1; padding: 12px; border: none; border-radius: 6px; background: #2457d6; color: white; cursor: pointer; font-weight: 600; transition: all 0.2s;">New User</button>
-        <button id="returningUserBtn" class="mode-btn" onclick="switchAuthMode('returning')" style="flex: 1; padding: 12px; border: none; border-radius: 6px; background: transparent; color: #647087; cursor: pointer; font-weight: 600; transition: all 0.2s;">Returning User</button>
+
+      <div style="display:flex; gap:12px; margin-bottom:32px; border:1px solid #e5e7eb; border-radius:8px; padding:4px; background:#f9fafb;">
+        <button id="newUserBtn" onclick="switchAuthMode('new')" style="flex:1;">New User</button>
+        <button id="returningUserBtn" class="secondary" onclick="switchAuthMode('returning')" style="flex:1;">Returning User</button>
       </div>
-      
-      <!-- New User Form -->
+
       <div id="newUserForm" class="auth-form">
-        <h3 style="margin: 0 0 8px 0; font-size: 1.1rem;">Create Your Account</h3>
-        <p style="color: #647087; font-size: 0.9rem; margin-bottom: 24px;">Start your job search journey with AI-powered matching</p>
-        
+        <h3>Create Your Account</h3>
+        <p class="subtitle">Start your job search journey with AI-powered matching</p>
         <div class="form-grid">
           <div class="form-group">
             <label>Email address</label>
@@ -115,79 +246,68 @@
             <input id="newName" placeholder="John Doe" autocomplete="name">
           </div>
           <div class="form-group">
-            <label>Current role <span style="color: #647087; font-weight: 400;">(optional - helps us personalize)</span></label>
+            <label>Current role <span class="muted" style="font-weight:400;">(optional - helps us personalise)</span></label>
             <input id="newRole" placeholder="e.g., Data Engineer, Software Developer">
           </div>
         </div>
-        
         <div class="button-group">
-          <button onclick="createAccount()" style="width: 100%;">🚀 Create Account & Get Started</button>
+          <button onclick="createAccount()" style="width:100%;">🚀 Create Account &amp; Get Started</button>
         </div>
       </div>
-      
-      <!-- Returning User Form -->
-      <div id="returningUserForm" class="auth-form" style="display: none;">
-        <h3 style="margin: 0 0 8px 0; font-size: 1.1rem;">Welcome Back!</h3>
-        <p style="color: #647087; font-size: 0.9rem; margin-bottom: 24px;">Sign in to continue your job search</p>
-        
+
+      <div id="returningUserForm" class="auth-form" style="display:none;">
+        <h3>Welcome Back!</h3>
+        <p class="subtitle">Sign in to continue your job search</p>
         <div class="form-grid">
           <div class="form-group">
             <label>Email address</label>
             <input id="returningEmail" type="email" placeholder="you@example.com" autocomplete="email">
           </div>
         </div>
-        
         <div class="button-group">
-          <button onclick="signIn()" style="width: 100%;">🔓 Sign In</button>
+          <button onclick="signIn()" style="width:100%;">🔓 Sign In</button>
         </div>
       </div>
-      
+
       <div id="sessionStatus" class="status"></div>
     </div>
   </div>
 
-  <!-- Profile Tab -->
   <div id="profile" class="tab-content">
     <div class="card">
       <h2>Build your profile</h2>
       <p class="subtitle">Help the AI understand your background and preferences</p>
-      <div class="required-note">* Fill in at least one core field (marked with *) to create your profile</div>
-      
+      <div class="required-note">* Fill in at least one core field to create your profile</div>
+
       <div class="form-grid">
         <div class="form-group">
           <label class="core">Professional headline</label>
-          <input id="headline" placeholder="e.g., Senior Data Engineer specializing in cloud analytics">
+          <input id="headline" placeholder="e.g., Senior Data Engineer specialising in cloud analytics">
         </div>
-        
         <div class="form-group">
           <label class="core">Summary</label>
           <textarea id="summary" placeholder="Brief overview of your experience, expertise, and career goals..."></textarea>
         </div>
-        
         <div class="form-group">
           <label class="core">Target roles</label>
           <input id="targetRoles" placeholder="e.g., Data Engineer, ML Engineer, Analytics Engineer">
         </div>
-        
         <div class="form-group">
           <label class="core">Key skills</label>
           <input id="skills" placeholder="e.g., Python, Spark, Databricks, SQL, AWS, Docker">
         </div>
-        
         <div class="form-group">
           <label class="core">Resume / Experience</label>
           <textarea id="resumeText" placeholder="Paste your resume or describe your professional experience, achievements, and technical background..."></textarea>
         </div>
       </div>
-      
-      <h3 style="margin-top:32px; margin-bottom:16px; font-size:1.1rem;">Job Preferences</h3>
-      
+
+      <h3 style="margin-top:32px;">Job Preferences</h3>
       <div class="form-grid two-col">
         <div class="form-group">
           <label>Preferred locations</label>
           <input id="locations" placeholder="e.g., London, Remote UK, Berlin">
         </div>
-        
         <div class="form-group">
           <label>Work arrangement</label>
           <select id="remotePreference">
@@ -197,61 +317,73 @@
             <option value="onsite">On-site</option>
           </select>
         </div>
-        
         <div class="form-group">
           <label>Minimum salary</label>
           <input id="salaryMin" type="number" min="0" placeholder="e.g., 80000">
         </div>
-        
         <div class="form-group">
           <label>Currency</label>
           <input id="salaryCurrency" value="GBP" maxlength="3" placeholder="GBP">
         </div>
-        
         <div class="form-group">
           <label>Years of experience</label>
           <input id="yearsExperience" type="number" min="0" step="0.5" placeholder="e.g., 5">
         </div>
       </div>
-      
+
       <div class="button-group">
         <button onclick="saveProfile()">💾 Save profile</button>
         <button class="secondary" onclick="switchTab('search')">Next: Search jobs →</button>
       </div>
       <div id="profileStatus" class="status"></div>
     </div>
+
+    <div class="card" id="profileContacts">
+      <h2>Networking contacts</h2>
+      <p class="subtitle">Keep recruiters, hiring managers, referrers and other useful contacts with your profile information.</p>
+      <input id="contactId" type="hidden">
+      <div class="form-grid two-col">
+        <div class="form-group"><label>Name *</label><input id="contactName" placeholder="e.g., Alex Morgan"></div>
+        <div class="form-group"><label>Company</label><input id="contactCompany" placeholder="e.g., Example Ltd"></div>
+        <div class="form-group"><label>Role</label><input id="contactRole" placeholder="e.g., Recruiter"></div>
+        <div class="form-group"><label>Email</label><input id="contactEmail" type="email" placeholder="alex@example.com"></div>
+        <div class="form-group wide"><label>LinkedIn URL</label><input id="contactLinkedIn" placeholder="https://www.linkedin.com/in/..."></div>
+        <div class="form-group wide"><label>Notes</label><textarea id="contactNotes" placeholder="How you met, relevant role, follow-up context..."></textarea></div>
+      </div>
+      <div class="button-group">
+        <button onclick="saveContact()">💾 Save contact</button>
+        <button class="secondary" onclick="clearContactForm()">Clear form</button>
+        <button class="secondary" onclick="loadContacts()">Refresh contacts</button>
+      </div>
+      <div id="contactsStatus" class="status"></div>
+      <div id="contactsResults" class="record-grid" style="margin-top:24px;"></div>
+    </div>
   </div>
 
-  <!-- Search Jobs Tab -->
   <div id="search" class="tab-content">
     <div class="card">
       <h2>Find matching jobs</h2>
-      <p class="subtitle">Describe what you're looking for and let AI find the best matches</p>
-      
+      <p class="subtitle">Describe what you are looking for and let AI find the best matches</p>
       <div class="form-group">
         <label>What kind of role are you looking for?</label>
-        <textarea id="query" placeholder="e.g., Remote senior data engineering roles using Python, Spark and Databricks. Looking for companies with strong engineering culture. Avoid roles requiring deep Kubernetes or DevOps expertise."></textarea>
+        <textarea id="query" placeholder="e.g., Remote senior data engineering roles using Python, Spark and Databricks."></textarea>
       </div>
-      
       <div class="form-grid two-col">
         <div class="form-group">
           <label>Location filter (optional)</label>
           <input id="searchLocation" placeholder="e.g., London, San Francisco">
         </div>
-        
         <div class="form-group">
           <label>Number of results</label>
           <input id="topK" type="number" min="1" max="25" value="8">
         </div>
       </div>
-      
-      <div class="form-group" style="margin-top:12px;">
+      <div class="form-group">
         <label style="display:inline-flex; align-items:center; cursor:pointer;">
-          <input id="remoteOnly" type="checkbox" style="width:auto; margin-right:8px;"> 
+          <input id="remoteOnly" type="checkbox" style="width:auto; margin-right:8px;">
           <span>Show only remote positions</span>
         </label>
       </div>
-      
       <div class="button-group">
         <button onclick="searchJobs()">🔍 Search jobs</button>
         <button class="secondary" onclick="clearResults()">Clear results</button>
@@ -261,72 +393,169 @@
     </div>
   </div>
 
-  <!-- Pipeline Tab -->
   <div id="pipeline" class="tab-content">
     <div class="card">
       <h2>Application pipeline</h2>
-      <p class="subtitle">Track your saved jobs and application progress</p>
-      
+      <p class="subtitle">View saved jobs and applications in one place, filter by stage, and manage follow-ups, notes and materials</p>
+
+      <div class="form-grid two-col">
+        <div class="form-group">
+          <label>Filter by stage</label>
+          <select id="pipelineStageFilter" onchange="applyPipelineStageFilter()">
+            <option value="all">All stages</option>
+            <option value="saved">Saved</option>
+            <option value="applied">Applied</option>
+            <option value="interviewing">Interviewing</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+            <option value="withdrawn">Withdrawn</option>
+          </select>
+        </div>
+      </div>
+
       <div class="button-group">
-        <button onclick="loadPipeline()">🔄 Refresh</button>
-        <button class="secondary" onclick="loadStale()">⏰ Show stale (14+ days)</button>
+        <button onclick="loadPipeline()">🔄 Refresh all</button>
+        <button class="secondary" onclick="loadStale()">⏰ Show stale applications (14+ days)</button>
       </div>
       <div id="pipelineStatus" class="status"></div>
       <div id="pipelineResults" style="margin-top:24px;"></div>
     </div>
   </div>
-</main>
-<script>
-let userId = localStorage.getItem('jobCopilotUserId') || '';
-let userName = localStorage.getItem('jobCopilotUserName') || '';
-let userEmail = localStorage.getItem('jobCopilotUserEmail') || '';
-let profileCompleteness = 0;
 
-const text = id => document.getElementById(id).value;
-const show = (id, value) => document.getElementById(id).textContent = value;
-const api = async (url, options={}) => {
-  const response = await fetch(url, {headers:{'Content-Type':'application/json'}, ...options});
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || data.message || 'Request failed');
-  return data;
+</main>
+
+<script>
+const STORAGE_KEYS = {
+  id: 'jobCopilotUserId',
+  name: 'jobCopilotUserName',
+  email: 'jobCopilotUserEmail'
 };
 
-function requireUser(){ 
-  if(!userId) {
+let userId = localStorage.getItem(STORAGE_KEYS.id) || '';
+let userName = localStorage.getItem(STORAGE_KEYS.name) || '';
+let userEmail = localStorage.getItem(STORAGE_KEYS.email) || '';
+let profileCompleteness = 0;
+let contactsCache = [];
+let pipelineRecords = [];
+let pipelineViewMode = 'all';
+
+const valueOf = id => document.getElementById(id).value;
+
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    headers: {'Content-Type': 'application/json'},
+    ...options
+  });
+
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (_) {
+    data = {};
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || 'Request failed');
+  }
+  return data;
+}
+
+function showStatus(elementId, type, message) {
+  const element = document.getElementById(elementId);
+  element.className = `status ${type}`;
+  element.textContent = type === 'error' ? `✗ ${message}` : message;
+}
+
+function clearStatus(elementId) {
+  const element = document.getElementById(elementId);
+  element.className = 'status';
+  element.textContent = '';
+}
+
+function requireUser() {
+  if (!userId) {
     switchTab('setup');
     throw new Error('Please create an account or sign in first.');
   }
 }
 
-// Switch between new user and returning user forms
-function switchAuthMode(mode) {
-  const newUserBtn = document.getElementById('newUserBtn');
-  const returningUserBtn = document.getElementById('returningUserBtn');
-  const newUserForm = document.getElementById('newUserForm');
-  const returningUserForm = document.getElementById('returningUserForm');
-  
-  if (mode === 'new') {
-    newUserBtn.style.background = '#2457d6';
-    newUserBtn.style.color = 'white';
-    returningUserBtn.style.background = 'transparent';
-    returningUserBtn.style.color = '#647087';
-    newUserForm.style.display = 'block';
-    returningUserForm.style.display = 'none';
-  } else {
-    returningUserBtn.style.background = '#2457d6';
-    returningUserBtn.style.color = 'white';
-    newUserBtn.style.background = 'transparent';
-    newUserBtn.style.color = '#647087';
-    returningUserForm.style.display = 'block';
-    newUserForm.style.display = 'none';
-  }
-  
-  // Clear status
-  document.getElementById('sessionStatus').textContent = '';
-  document.getElementById('sessionStatus').className = 'status';
+function persistUser() {
+  localStorage.setItem(STORAGE_KEYS.id, userId);
+  localStorage.setItem(STORAGE_KEYS.name, userName);
+  localStorage.setItem(STORAGE_KEYS.email, userEmail);
 }
 
-// Calculate profile completeness (0-100%)
+function clearStoredUser() {
+  Object.values(STORAGE_KEYS).forEach(key => localStorage.removeItem(key));
+}
+
+function resetProfileForm() {
+  document.getElementById('headline').value = '';
+  document.getElementById('summary').value = '';
+  document.getElementById('targetRoles').value = '';
+  document.getElementById('skills').value = '';
+  document.getElementById('resumeText').value = '';
+  document.getElementById('locations').value = '';
+  document.getElementById('remotePreference').value = 'any';
+  document.getElementById('salaryMin').value = '';
+  document.getElementById('salaryCurrency').value = 'GBP';
+  document.getElementById('yearsExperience').value = '';
+  profileCompleteness = 0;
+  clearStatus('profileStatus');
+  updateTabStates();
+}
+
+function resetSearchState() {
+  document.getElementById('query').value = '';
+  document.getElementById('searchLocation').value = '';
+  document.getElementById('remoteOnly').checked = false;
+  document.getElementById('topK').value = '8';
+  document.getElementById('results').replaceChildren();
+  clearStatus('searchStatus');
+}
+
+function resetPipelineState() {
+  pipelineRecords = [];
+  pipelineViewMode = 'all';
+  document.getElementById('pipelineResults').replaceChildren();
+  const stageFilter = document.getElementById('pipelineStageFilter');
+  if (stageFilter) stageFilter.value = 'all';
+  clearStatus('pipelineStatus');
+}
+
+function resetContactsState() {
+  clearContactForm();
+  document.getElementById('contactsResults').replaceChildren();
+  clearStatus('contactsStatus');
+}
+
+function resetUserScopedState() {
+  resetProfileForm();
+  resetSearchState();
+  resetPipelineState();
+  resetContactsState();
+}
+
+function switchAuthMode(mode) {
+  const isNew = mode === 'new';
+  document.getElementById('newUserForm').style.display = isNew ? 'block' : 'none';
+  document.getElementById('returningUserForm').style.display = isNew ? 'none' : 'block';
+  document.getElementById('newUserBtn').className = isNew ? '' : 'secondary';
+  document.getElementById('returningUserBtn').className = isNew ? 'secondary' : '';
+  clearStatus('sessionStatus');
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+  document.getElementById(tabName).classList.add('active');
+  document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+
+  if (!userId) return;
+  if (tabName === 'profile') loadContacts();
+  if (tabName === 'pipeline') loadPipeline();
+}
+
 function calculateProfileCompleteness(profile) {
   const weights = {
     headline: 10,
@@ -340,440 +569,978 @@ function calculateProfileCompleteness(profile) {
     years_experience: 5,
     salary_currency: 5
   };
-  
+
   let score = 0;
-  
   if (profile.headline && profile.headline.trim()) score += weights.headline;
   if (profile.summary && profile.summary.trim()) score += weights.summary;
-  if (profile.target_roles && profile.target_roles.length > 0) score += weights.target_roles;
-  if (profile.skills && profile.skills.length > 0) score += weights.skills;
+  if (profile.target_roles && profile.target_roles.length) score += weights.target_roles;
+  if (profile.skills && profile.skills.length) score += weights.skills;
   if (profile.resume_text && profile.resume_text.trim()) score += weights.resume_text;
-  if (profile.preferred_locations && profile.preferred_locations.length > 0) score += weights.preferred_locations;
+  if (profile.preferred_locations && profile.preferred_locations.length) score += weights.preferred_locations;
   if (profile.remote_preference && profile.remote_preference !== 'any') score += weights.remote_preference;
   if (profile.salary_min && profile.salary_min > 0) score += weights.salary_min;
   if (profile.years_experience && profile.years_experience > 0) score += weights.years_experience;
   if (profile.salary_currency && profile.salary_currency.trim()) score += weights.salary_currency;
-  
   return Math.round(score);
 }
 
-// Tab switching
-function switchTab(tabName) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-  document.getElementById(tabName).classList.add('active');
-  document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
-}
-
-// Create new account
-async function createAccount() {
-  try {
-    const email = text('newEmail').trim().toLowerCase();
-    const name = text('newName').trim();
-    const role = text('newRole').trim();
-    
-    // Validation
-    if (!email) {
-      showStatus('sessionStatus', 'error', 'Please enter your email address.');
-      return;
-    }
-    if (!name) {
-      showStatus('sessionStatus', 'error', 'Please enter your full name.');
-      return;
-    }
-    
-    const statusEl = document.getElementById('sessionStatus');
-    statusEl.className = 'status info';
-    statusEl.textContent = 'Creating your account...';
-    
-    // Create session
-    const data = await api('/api/session', {
-      method: 'POST',
-      body: JSON.stringify({
-        email: email,
-        display_name: name
-      })
-    });
-    
-    // Store in localStorage
-    userId = data.user_id;
-    userName = name;
-    userEmail = email;
-    localStorage.setItem('jobCopilotUserId', userId);
-    localStorage.setItem('jobCopilotUserName', userName);
-    localStorage.setItem('jobCopilotUserEmail', userEmail);
-    
-    statusEl.className = 'status success';
-    statusEl.textContent = `✅ Welcome, ${name}! Your account has been created successfully.`;
-    
-    // Auto-populate profile with setup data
-    if (role) {
-      document.getElementById('headline').value = role;
-      document.getElementById('targetRoles').value = role;
-    }
-    
-    updateHeaderUserInfo();
-    
-    // Navigate to profile after short delay
-    setTimeout(() => {
-      switchTab('profile');
-      showStatus('profileStatus', 'info', '💡 Complete your profile to unlock AI-powered job search! At least 30% completion required.');
-    }, 1500);
-    
-  } catch(e) {
-    showStatus('sessionStatus', 'error', e.message);
-  }
-}
-
-// Sign in existing user
-async function signIn() {
-  try {
-    const email = text('returningEmail').trim().toLowerCase();
-    
-    if (!email) {
-      showStatus('sessionStatus', 'error', 'Please enter your email address.');
-      return;
-    }
-    
-    const statusEl = document.getElementById('sessionStatus');
-    statusEl.className = 'status info';
-    statusEl.textContent = 'Signing in...';
-    
-    // Try to get user session
-    const data = await api('/api/session', {
-      method: 'POST',
-      body: JSON.stringify({ email: email })
-    });
-    
-    // Store in localStorage
-    userId = data.user_id;
-    userName = data.display_name || email.split('@')[0];
-    userEmail = email;
-    localStorage.setItem('jobCopilotUserId', userId);
-    localStorage.setItem('jobCopilotUserName', userName);
-    localStorage.setItem('jobCopilotUserEmail', userEmail);
-    
-    statusEl.className = 'status success';
-    statusEl.textContent = `✅ Welcome back, ${userName}!`;
-    
-    // Load profile and navigate intelligently
-    await loadProfile();
-    updateHeaderUserInfo();
-    
-    setTimeout(() => {
-      if (profileCompleteness < 30) {
-        switchTab('profile');
-        showStatus('profileStatus', 'info', '💡 Your profile is ' + profileCompleteness + '% complete. Complete at least 30% to unlock job search.');
-      } else {
-        switchTab('search');
-        showStatus('searchStatus', 'success', 'Welcome back! Ready to find your perfect job? 🎯');
-      }
-    }, 1500);
-    
-  } catch(e) {
-    showStatus('sessionStatus', 'error', e.message);
-  }
-}
-
-// Helper to show status messages
-function showStatus(elementId, type, message) {
-  const el = document.getElementById(elementId);
-  el.className = `status ${type}`;
-  el.textContent = type === 'error' ? `✗ ${message}` : message;
-}
-
-function updateHeaderUserInfo() {
-  if (userId) {
-    const info = document.getElementById('headerUserInfo');
-    info.style.display = 'block';
-    
-    let completenessText = '';
-    if (profileCompleteness > 0) {
-      const emoji = profileCompleteness >= 80 ? '🎉' : profileCompleteness >= 50 ? '👍' : '💡';
-      completenessText = ` ${emoji} Profile: ${profileCompleteness}%`;
-    }
-    
-    info.innerHTML = `<span class="user-info">✅ Signed in as ${userName}${completenessText}</span>`;
-  }
-}
-async function loadProfile(){
-  if(!userId) return;
-  const p = await api(`/api/profile/${userId}`);
-  document.getElementById('headline').value=p.headline||'';
-  document.getElementById('summary').value=p.summary||'';
-  document.getElementById('targetRoles').value=(p.target_roles||[]).join(', ');
-  document.getElementById('skills').value=(p.skills||[]).join(', ');
-  document.getElementById('locations').value=(p.preferred_locations||[]).join(', ');
-  document.getElementById('remotePreference').value=p.remote_preference||'any';
-  document.getElementById('salaryMin').value=p.salary_min||'';
-  document.getElementById('salaryCurrency').value=p.salary_currency||'GBP';
-  document.getElementById('yearsExperience').value=p.years_experience||'';
-  document.getElementById('resumeText').value=p.resume_text||'';
-  
-  // Calculate and store profile completeness
-  profileCompleteness = calculateProfileCompleteness(p);
-  
-  // Update tab states based on completeness
-  updateTabStates();
-}
-// Update tab states based on profile completeness and user status
 function updateTabStates() {
   const searchTab = document.querySelector(`[onclick="switchTab('search')"]`);
-  
   if (profileCompleteness < 30) {
     searchTab.style.opacity = '0.5';
-    searchTab.style.cursor = 'not-allowed';
     searchTab.title = 'Complete at least 30% of your profile to unlock job search';
   } else {
     searchTab.style.opacity = '1';
-    searchTab.style.cursor = 'pointer';
     searchTab.title = 'Search for matching jobs';
   }
 }
 
-async function saveProfile(){
-  try { 
-    requireUser();
-    
-    // Client-side validation
-    const headline = text('headline').trim();
-    const summary = text('summary').trim();
-    const targetRoles = text('targetRoles').trim();
-    const skills = text('skills').trim();
-    const resumeText = text('resumeText').trim();
-    
-    if (!headline && !summary && !targetRoles && !skills && !resumeText) {
-      showStatus('profileStatus', 'error', 'Please fill in at least one core field (marked with *) to create your profile.');
-      return;
-    }
-    
-    const statusEl = document.getElementById('profileStatus');
-    statusEl.className = 'status info';
-    statusEl.textContent = 'Saving profile and generating embeddings...';
-    
-    const body={headline:text('headline'),summary:text('summary'),target_roles:text('targetRoles'),skills:text('skills'),preferred_locations:text('locations'),remote_preference:text('remotePreference'),salary_min:text('salaryMin'),salary_currency:text('salaryCurrency'),years_experience:text('yearsExperience'),resume_text:text('resumeText')};
-    await api(`/api/profile/${userId}`,{method:'POST',body:JSON.stringify(body)}); 
-    
-    // Recalculate completeness
-    await loadProfile();
-    updateHeaderUserInfo();
-    
-    const wasLocked = profileCompleteness < 30;
-    if (wasLocked && profileCompleteness >= 30) {
-      statusEl.className = 'status success';
-      statusEl.textContent = '✅ Profile saved! 🎉 Job search is now unlocked!';
-    } else {
-      statusEl.className = 'status success';
-      statusEl.textContent = `✅ Profile saved! Your profile is ${profileCompleteness}% complete.`;
-    }
-  } catch(e){ 
-    showStatus('profileStatus', 'error', e.message);
+function updateHeaderUserInfo() {
+  const container = document.getElementById('headerUserInfo');
+  const label = document.getElementById('headerUserLabel');
+
+  if (!userId) {
+    container.style.display = 'none';
+    label.textContent = '';
+    return;
+  }
+
+  const completeness = profileCompleteness > 0
+    ? ` · Profile: ${profileCompleteness}%`
+    : '';
+  label.textContent = `✅ Signed in as ${userName}${completeness}`;
+  container.style.display = 'flex';
+}
+
+async function loadProfile() {
+  if (!userId) return {};
+
+  const profile = await api(`/api/profile/${encodeURIComponent(userId)}`);
+  document.getElementById('headline').value = profile.headline || '';
+  document.getElementById('summary').value = profile.summary || '';
+  document.getElementById('targetRoles').value = (profile.target_roles || []).join(', ');
+  document.getElementById('skills').value = (profile.skills || []).join(', ');
+  document.getElementById('resumeText').value = profile.resume_text || '';
+  document.getElementById('locations').value = (profile.preferred_locations || []).join(', ');
+  document.getElementById('remotePreference').value = profile.remote_preference || 'any';
+  document.getElementById('salaryMin').value = profile.salary_min ?? '';
+  document.getElementById('salaryCurrency').value = profile.salary_currency || 'GBP';
+  document.getElementById('yearsExperience').value = profile.years_experience ?? '';
+
+  profileCompleteness = calculateProfileCompleteness(profile);
+  updateTabStates();
+  return profile;
+}
+
+async function activateUser(user, options = {}) {
+  resetUserScopedState();
+
+  userId = user.user_id;
+  userName = user.display_name || user.email.split('@')[0];
+  userEmail = user.email;
+  persistUser();
+
+  const profile = await loadProfile();
+  const hasSavedProfile = Boolean(profile.profile_id);
+
+  if (!hasSavedProfile && options.prefillRole) {
+    document.getElementById('headline').value = options.prefillRole;
+    document.getElementById('targetRoles').value = options.prefillRole;
+  }
+
+  updateHeaderUserInfo();
+  return profile;
+}
+
+async function createAccount() {
+  try {
+    const email = valueOf('newEmail').trim().toLowerCase();
+    const name = valueOf('newName').trim();
+    const role = valueOf('newRole').trim();
+
+    if (!email) return showStatus('sessionStatus', 'error', 'Please enter your email address.');
+    if (!name) return showStatus('sessionStatus', 'error', 'Please enter your full name.');
+
+    showStatus('sessionStatus', 'info', 'Creating your account...');
+    const user = await api('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({email, display_name: name})
+    });
+
+    await activateUser(user, {prefillRole: role});
+    showStatus('sessionStatus', 'success', `✅ Welcome, ${userName}! Your account has been created successfully.`);
+
+    setTimeout(() => {
+      switchTab('profile');
+      showStatus('profileStatus', 'info', 'Complete your profile to unlock AI-powered job search. At least 30% completion is required.');
+    }, 700);
+  } catch (error) {
+    showStatus('sessionStatus', 'error', error.message);
   }
 }
-async function searchJobs(){
-  try { 
+
+async function signIn() {
+  try {
+    const email = valueOf('returningEmail').trim().toLowerCase();
+    if (!email) return showStatus('sessionStatus', 'error', 'Please enter your email address.');
+
+    showStatus('sessionStatus', 'info', 'Signing in...');
+    const user = await api('/api/session', {
+      method: 'POST',
+      body: JSON.stringify({email})
+    });
+
+    await activateUser(user);
+    showStatus('sessionStatus', 'success', `✅ Welcome back, ${userName}!`);
+
+    setTimeout(() => {
+      if (profileCompleteness < 30) {
+        switchTab('profile');
+        showStatus('profileStatus', 'info', `Your profile is ${profileCompleteness}% complete. Complete at least 30% to unlock job search.`);
+      } else {
+        switchTab('search');
+        showStatus('searchStatus', 'success', 'Welcome back! Ready to find your next role?');
+      }
+    }, 700);
+  } catch (error) {
+    showStatus('sessionStatus', 'error', error.message);
+  }
+}
+
+function signOut() {
+  clearStoredUser();
+  userId = '';
+  userName = '';
+  userEmail = '';
+  resetUserScopedState();
+  updateHeaderUserInfo();
+
+  document.getElementById('newEmail').value = '';
+  document.getElementById('newName').value = '';
+  document.getElementById('newRole').value = '';
+  document.getElementById('returningEmail').value = '';
+
+  switchAuthMode('new');
+  switchTab('setup');
+  showStatus('sessionStatus', 'success', 'You have been signed out.');
+}
+
+async function saveProfile() {
+  try {
     requireUser();
-    
-    // Check profile completeness
+
+    const headline = valueOf('headline').trim();
+    const summary = valueOf('summary').trim();
+    const targetRoles = valueOf('targetRoles').trim();
+    const skills = valueOf('skills').trim();
+    const resumeText = valueOf('resumeText').trim();
+
+    if (!headline && !summary && !targetRoles && !skills && !resumeText) {
+      return showStatus('profileStatus', 'error', 'Please fill in at least one core field to create your profile.');
+    }
+
+    const wasLocked = profileCompleteness < 30;
+    showStatus('profileStatus', 'info', 'Saving profile and generating embeddings...');
+
+    await api(`/api/profile/${encodeURIComponent(userId)}`, {
+      method: 'POST',
+      body: JSON.stringify({
+        headline,
+        summary,
+        target_roles: targetRoles,
+        skills,
+        preferred_locations: valueOf('locations'),
+        remote_preference: valueOf('remotePreference'),
+        salary_min: valueOf('salaryMin'),
+        salary_currency: valueOf('salaryCurrency'),
+        years_experience: valueOf('yearsExperience'),
+        resume_text: resumeText
+      })
+    });
+
+    await loadProfile();
+    updateHeaderUserInfo();
+
+    if (wasLocked && profileCompleteness >= 30) {
+      showStatus('profileStatus', 'success', '✅ Profile saved. Job search is now unlocked!');
+    } else {
+      showStatus('profileStatus', 'success', `✅ Profile saved. Your profile is ${profileCompleteness}% complete.`);
+    }
+  } catch (error) {
+    showStatus('profileStatus', 'error', error.message);
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value, window.location.origin);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '#';
+  } catch (_) {
+    return '#';
+  }
+}
+
+const PROFILE_RULE_LABELS = {
+  target_roles: 'target role',
+  preferred_locations: 'preferred location',
+  remote_preference: 'work arrangement',
+  salary_min: 'minimum salary'
+};
+
+function readableProfileRule(rule) {
+  return PROFILE_RULE_LABELS[rule] || String(rule || '').replaceAll('_', ' ');
+}
+
+function readableMatchValue(value) {
+  if (value === null || value === undefined || value === '') return 'Not available';
+  if (Array.isArray(value)) return value.length ? value.join(', ') : 'Not available';
+  if (typeof value === 'object') {
+    if ('minimum' in value || 'maximum' in value) {
+      const currency = value.currency || '';
+      const minimum = value.minimum != null ? Number(value.minimum).toLocaleString() : '?';
+      const maximum = value.maximum != null ? Number(value.maximum).toLocaleString() : '?';
+      return `${currency} ${minimum}–${maximum}`.trim();
+    }
+    return JSON.stringify(value);
+  }
+  return String(value);
+}
+
+function formatCriterion(label, criterion) {
+  if (!criterion) return `${label}: Unknown`;
+  const status = String(criterion.status || 'unknown').toUpperCase();
+  const userValue = readableMatchValue(criterion.user_value);
+  const jobValue = readableMatchValue(criterion.job_value);
+  return `${label}: ${status}
+  Your profile: ${userValue}
+  Job posting: ${jobValue}
+  Evidence: ${criterion.evidence || 'No evidence available.'}`;
+}
+
+async function searchJobs() {
+  try {
+    requireUser();
     if (profileCompleteness < 30) {
-      showStatus('searchStatus', 'error', 'Please complete at least 30% of your profile before searching for jobs. Go to the Profile tab to get started.');
+      return showStatus('searchStatus', 'error', 'Please complete at least 30% of your profile before searching for jobs.');
+    }
+
+    showStatus('searchStatus', 'info', '🔍 Searching and checking jobs against your saved profile requirements...');
+    const data = await api('/api/jobs/search', {
+      method: 'POST',
+      body: JSON.stringify({
+        user_id: userId,
+        query: valueOf('query'),
+        location: valueOf('searchLocation'),
+        remote_only: document.getElementById('remoteOnly').checked,
+        top_k: Number(valueOf('topK'))
+      })
+    });
+
+    if (data.profile_filter_applied && Number(data.filtered_out_count) > 0) {
+      const rules = (data.profile_rules_used || []).map(readableProfileRule).join(', ');
+      const ruleText = rules ? ` The profile rules used were: ${rules}.` : '';
+      showStatus(
+        'searchStatus',
+        'success',
+        `✓ Found ${data.count} matching position${data.count === 1 ? '' : 's'}. ` +
+        `${data.filtered_out_count} of ${data.candidate_count} candidate job${data.candidate_count === 1 ? '' : 's'} ` +
+        `were excluded because they did not meet your saved profile requirements.${ruleText}`
+      );
+    } else {
+      showStatus(
+        'searchStatus',
+        'success',
+        `✓ Found ${data.count} matching position${data.count === 1 ? '' : 's'}. ` +
+        'Results are ranked using your search and saved profile; no candidate was removed by profile requirements.'
+      );
+    }
+
+    if (!data.count) {
+      const message = data.profile_filter_applied
+        ? 'No candidate jobs met both your search and saved profile requirements. Consider reviewing your profile preferences or broadening the search.'
+        : 'No jobs were found matching your search criteria.';
+      document.getElementById('results').innerHTML = `<div class="empty-state"><p>${escapeHtml(message)}</p></div>`;
       return;
     }
-    
-    const statusEl = document.getElementById('searchStatus');
-    statusEl.className = 'status info';
-    statusEl.textContent = '🔍 Searching job database with AI-powered matching...';
-    
-    const data=await api('/api/jobs/search',{method:'POST',body:JSON.stringify({user_id:userId,query:text('query'),location:text('searchLocation'),remote_only:document.getElementById('remoteOnly').checked,top_k:Number(text('topK'))})});
-    
-    statusEl.className = 'status success';
-    statusEl.textContent = `✓ Found ${data.count} matching positions`;
-    
-    if (data.count === 0) {
-      document.getElementById('results').innerHTML = '<div class="empty-state"><p>No jobs found matching your criteria. Try adjusting your search parameters.</p></div>';
-      return;
-    }
-    
-    document.getElementById('results').innerHTML=data.jobs.map(j=>`
-      <article class="job">
-        <h3>${j.title} · ${j.company}</h3>
-        <div class="meta">
-          📍 ${j.location||'Remote'} | 🎯 Semantic: ${Number(j.semantic_score??0).toFixed(2)} | 👤 Profile: ${Number(j.profile_score??0).toFixed(2)}
-        </div>
-        <div class="description">${(j.description||'').slice(0,400)}${(j.description||'').length>400?'...':''}</div>
-        <div style="margin-top:12px;">
-          <a href="${j.url}" target="_blank" rel="noopener">View posting →</a>
-        </div>
-        <div class="button-group" style="margin-top:12px;">
-          <button onclick="saveJob('${j.job_id}', event)">💾 Save to pipeline</button>
-          <button class="secondary" onclick="explainJob('${j.job_id}')">🤖 Explain match</button>
-        </div>
-        <pre id="explain-${j.job_id}" style="display:none;"></pre>
-      </article>
-    `).join('');
-  } catch(e){ 
-    const statusEl = document.getElementById('searchStatus');
-    statusEl.className = 'status error';
-    statusEl.textContent = `✗ ${e.message}`; 
+
+    document.getElementById('results').innerHTML = data.jobs.map(job => {
+      const jobId = escapeHtml(job.job_id);
+      const match = job.profile_match || {};
+      const score = Number(match.overall_score ?? 0);
+      const highlights = (match.why_matches || []).slice(0, 3);
+      const highlightsHtml = highlights.length
+        ? `<ul class="match-highlights">${highlights.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+        : '<p class="muted" style="margin:0;">The posting does not contain enough explicit evidence for detailed highlights.</p>';
+      const saveButton = job.already_saved
+        ? '<button class="secondary" disabled>✓ Already saved</button>'
+        : `<button onclick="saveJob('${jobId}', event)">🔖 Save job</button>`;
+      const trackedBadge = job.already_tracked
+        ? '<span class="match-confidence">Already in pipeline</span>'
+        : '';
+
+      return `
+        <article class="job">
+          <h3>${escapeHtml(job.title)} · ${escapeHtml(job.company)}</h3>
+          <div class="meta">
+            📍 ${escapeHtml(job.location || 'Location not stated')} |
+            🎯 Search relevance: ${Number(job.semantic_score ?? 0).toFixed(2)} |
+            👤 Profile match: ${score}%
+          </div>
+          <div class="match-summary">
+            <div class="match-summary-header">
+              <span class="match-score">${score}% match with your saved profile</span>
+              <span class="match-confidence">${escapeHtml(match.confidence || 'low')} confidence</span>
+              ${trackedBadge}
+            </div>
+            ${highlightsHtml}
+          </div>
+          <div class="description">${escapeHtml((job.description || '').slice(0, 400))}${(job.description || '').length > 400 ? '...' : ''}</div>
+          <a href="${escapeHtml(safeUrl(job.url))}" target="_blank" rel="noopener">View posting →</a>
+          <div class="button-group" style="margin-top:12px;">
+            ${saveButton}
+            <button class="secondary" onclick="explainJob('${jobId}')">🤖 Explain profile match</button>
+          </div>
+          <pre id="explain-${jobId}" style="display:none;"></pre>
+        </article>`;
+    }).join('');
+  } catch (error) {
+    showStatus('searchStatus', 'error', error.message);
   }
 }
 
 function clearResults() {
-  document.getElementById('results').innerHTML = '';
-  document.getElementById('searchStatus').textContent = '';
-  document.getElementById('searchStatus').className = 'status';
+  document.getElementById('results').replaceChildren();
+  clearStatus('searchStatus');
 }
-async function saveJob(jobId, event){
-  try { 
-    await api('/api/applications',{method:'POST',body:JSON.stringify({user_id:userId,job_id:jobId,stage:'saved'})}); 
-    const btn = event.target;
-    btn.textContent = '✓ Saved!';
-    btn.style.background = '#047857';
-    setTimeout(() => {
-      btn.textContent = '💾 Save to pipeline';
-      btn.style.background = '';
-    }, 2000);
-  }
-  catch(e){ 
-    alert('✗ Error: ' + e.message); 
-  }
-}
-async function explainJob(jobId){
-  try { 
-    const pre = document.getElementById(`explain-${jobId}`);
-    if (pre.style.display === 'block') {
-      pre.style.display = 'none';
-      return;
-    }
-    pre.textContent = 'Loading explanation...';
-    pre.style.display = 'block';
-    const data=await api(`/api/jobs/${jobId}/explain?user_id=${encodeURIComponent(userId)}`); 
-    
-    // Format the explanation in plain English
-    let explanation = '';
-    
-    if (data.instruction) {
-      explanation += `${data.instruction}\n\n`;
-    }
-    
-    if (data.matched_skills && data.matched_skills.length > 0) {
-      explanation += `✅ Skills Match:\n${data.matched_skills.join(', ')}\n\n`;
-    }
-    
-    if (data.profile_skills_not_explicitly_found && data.profile_skills_not_explicitly_found.length > 0) {
-      explanation += `💡 Additional Profile Skills:\n${data.profile_skills_not_explicitly_found.join(', ')}\n\n`;
-    }
-    
-    if (data.job) {
-      explanation += `📋 Job Details:\n`;
-      if (data.job.title) explanation += `Title: ${data.job.title}\n`;
-      if (data.job.company) explanation += `Company: ${data.job.company}\n`;
-      if (data.job.location) explanation += `Location: ${data.job.location}\n`;
-      if (data.job.salary_min) explanation += `Salary: ${data.job.salary_min}\n`;
-    }
-    
-    pre.textContent = explanation || JSON.stringify(data, null, 2);
-  }
-  catch(e){ 
-    document.getElementById(`explain-${jobId}`).textContent = 'Error: ' + e.message;
-  }
-}
-async function loadPipeline(){
-  try { 
-    requireUser(); 
-    const statusEl = document.getElementById('pipelineStatus');
-    statusEl.className = 'status info';
-    statusEl.textContent = 'Loading applications...';
-    
-    const data=await api(`/api/applications?user_id=${encodeURIComponent(userId)}`); 
-    statusEl.className = 'status success';
-    statusEl.textContent = `✓ ${data.count} tracked application${data.count !== 1 ? 's' : ''}`;
-    renderPipeline(data.applications); 
-  }
-  catch(e){ 
-    const statusEl = document.getElementById('pipelineStatus');
-    statusEl.className = 'status error';
-    statusEl.textContent = `✗ ${e.message}`; 
-  }
-}
-async function loadStale(){
-  try { 
-    requireUser(); 
-    const statusEl = document.getElementById('pipelineStatus');
-    statusEl.className = 'status info';
-    statusEl.textContent = 'Loading stale applications...';
-    
-    const data=await api(`/api/applications/stale?user_id=${encodeURIComponent(userId)}&days=14`); 
-    statusEl.className = 'status success';
-    statusEl.textContent = `✓ ${data.count} stale application${data.count !== 1 ? 's' : ''} (14+ days)`;
-    renderPipeline(data.applications); 
-  }
-  catch(e){ 
-    const statusEl = document.getElementById('pipelineStatus');
-    statusEl.className = 'status error';
-    statusEl.textContent = `✗ ${e.message}`; 
-  }
-}
-function renderPipeline(rows){
-  if (!rows || rows.length === 0) {
-    document.getElementById('pipelineResults').innerHTML = '<div class="empty-state"><p>No tracked applications yet. Search for jobs and save them to your pipeline!</p></div>';
-    return;
-  }
-  
-  const stageEmoji = {saved:'💾',applied:'✉️',interview:'💬',offer:'🎉',rejected:'❌'};
-  document.getElementById('pipelineResults').innerHTML=rows.map(a=>`
-    <article class="job">
-      <h3>${stageEmoji[a.stage]||'💾'} ${a.title} · ${a.company}</h3>
-      <div class="meta">
-        Stage: <strong>${a.stage}</strong> | Follow-up: ${a.follow_up_date||'not set'}
-      </div>
-      <div style="margin-top:12px;">
-        <a href="${a.url}" target="_blank" rel="noopener">View posting →</a>
-      </div>
-    </article>
-  `).join('');
-}
-// Initialize on page load
-async function initializeApp() {
-  if (userId) {
-    // User has existing session
-    updateHeaderUserInfo();
-    
-    try {
-      await loadProfile();
-      
-      // Smart navigation based on profile state
-      if (profileCompleteness < 30) {
-        // Profile incomplete - guide to profile
-        switchTab('profile');
-        setTimeout(() => {
-          showStatus('profileStatus', 'info', `💡 Welcome back! Your profile is ${profileCompleteness}% complete. Fill in more details to unlock job search (need 30%).`);
-        }, 500);
-      } else if (profileCompleteness < 80) {
-        // Profile good but not complete - suggest improvement
-        switchTab('search');
-        setTimeout(() => {
-          showStatus('searchStatus', 'info', `Ready to search! 💡 Tip: Your profile is ${profileCompleteness}% complete. Complete more for better matches!`);
-        }, 500);
-      } else {
-        // Profile complete - ready to go
-        switchTab('search');
-        setTimeout(() => {
-          showStatus('searchStatus', 'success', '🎉 Your profile is complete! Ready to find your perfect job?');
-        }, 500);
-      }
-    } catch(e) {
-      console.error('Error loading profile:', e);
-      switchTab('profile');
-    }
-  } else {
-    // No session - show setup
-    switchTab('setup');
+
+async function saveJob(jobId, event) {
+  try {
+    requireUser();
+    await api('/api/saved-jobs', {
+      method: 'POST',
+      body: JSON.stringify({user_id: userId, job_id: jobId})
+    });
+    const button = event.target;
+    button.textContent = '✓ Saved to pipeline';
+    button.disabled = true;
+    button.className = 'secondary';
+  } catch (error) {
+    alert(`Error: ${error.message}`);
   }
 }
 
-// Run on page load
-initializeApp();
+async function explainJob(jobId) {
+  const output = document.getElementById(`explain-${jobId}`);
+  try {
+    if (output.style.display === 'block') {
+      output.style.display = 'none';
+      return;
+    }
+
+    output.textContent = 'Loading profile-to-job comparison...';
+    output.style.display = 'block';
+
+    const data = await api(`/api/jobs/${encodeURIComponent(jobId)}/explain?user_id=${encodeURIComponent(userId)}`);
+    const match = data.profile_match || {};
+    const criteria = match.criteria || {};
+    const lines = [
+      `Overall profile match: ${Number(match.overall_score ?? 0)}%`,
+      `Evidence confidence: ${match.confidence || 'low'}`,
+      `Filter decision: ${match.passes_profile_filters ? 'Passed the saved profile filters' : 'Would be excluded by the saved profile filters'}`,
+      '',
+      'WHY THIS JOB MATCHES',
+      ...(match.why_matches?.length ? match.why_matches.map(item => `• ${item}`) : ['• No strong explicit matches were found.']),
+      '',
+      'POTENTIAL GAPS',
+      ...(match.potential_gaps?.length ? match.potential_gaps.map(item => `• ${item}`) : ['• No explicit gaps were identified from the available posting data.']),
+      '',
+      'PROFILE VS JOB REQUIREMENTS',
+      formatCriterion('Target role', criteria.role),
+      '',
+      formatCriterion('Skills', criteria.skills),
+      '',
+      formatCriterion('Location', criteria.location),
+      '',
+      formatCriterion('Work arrangement', criteria.work_arrangement),
+      '',
+      formatCriterion('Salary', criteria.salary),
+      '',
+      formatCriterion('Experience', criteria.experience),
+      '',
+      'JOB REQUIREMENT EVIDENCE',
+      ...(match.requirement_evidence?.length ? match.requirement_evidence.map(item => `• ${item}`) : ['• No structured requirements were supplied by the job source.']),
+      '',
+      'UNKNOWN OR INCOMPLETE INFORMATION',
+      ...(match.unknowns?.length ? match.unknowns.map(item => `• ${item}`) : ['• None identified.'])
+    ];
+
+    if (match.profile_skills_not_mentioned?.length) {
+      lines.push('', 'PROFILE SKILLS NOT EXPLICITLY MENTIONED IN THE POSTING');
+      lines.push(`• ${match.profile_skills_not_mentioned.join(', ')}`);
+    }
+
+    if (match.filter_failures?.length) {
+      lines.push('', 'PROFILE FILTER FAILURES');
+      match.filter_failures.forEach(failure => {
+        lines.push(`• ${readableProfileRule(failure.rule)}: ${failure.reason}`);
+      });
+    }
+
+    lines.push('', data.instruction || '');
+    output.textContent = lines.join('\n');
+  } catch (error) {
+    output.textContent = `Error: ${error.message}`;
+  }
+}
+
+async function explainSavedJob(jobId) {
+  const output = document.getElementById(`saved-explain-${jobId}`);
+  if (!output) return;
+
+  try {
+    if (output.style.display === 'block') {
+      output.style.display = 'none';
+      return;
+    }
+
+    output.style.display = 'block';
+    output.textContent = 'Loading profile-to-job comparison...';
+    const data = await api(`/api/jobs/${encodeURIComponent(jobId)}/explain?user_id=${encodeURIComponent(userId)}`);
+    const match = data.profile_match || {};
+    output.textContent = [
+      `Overall profile match: ${Number(match.overall_score ?? 0)}%`,
+      `Evidence confidence: ${match.confidence || 'low'}`,
+      '',
+      'WHY THIS JOB MATCHES',
+      ...(match.why_matches?.length ? match.why_matches.map(item => `• ${item}`) : ['• No strong explicit matches were found.']),
+      '',
+      'POTENTIAL GAPS',
+      ...(match.potential_gaps?.length ? match.potential_gaps.map(item => `• ${item}`) : ['• No explicit gaps were identified.']),
+      '',
+      'UNKNOWN INFORMATION',
+      ...(match.unknowns?.length ? match.unknowns.map(item => `• ${item}`) : ['• None identified.'])
+    ].join('\n');
+  } catch (error) {
+    output.textContent = `Error: ${error.message}`;
+  }
+}
+
+async function startApplication(jobId) {
+  try {
+    requireUser();
+    await api('/api/applications', {
+      method: 'POST',
+      body: JSON.stringify({user_id: userId, job_id: jobId, stage: 'applied'})
+    });
+    showStatus('pipelineStatus', 'success', 'Application started. The job is now at the applied stage.');
+    await loadPipeline();
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+async function archiveSavedJob(jobId) {
+  if (!confirm('Archive this saved job?')) return;
+  try {
+    await api(`/api/saved-jobs/${encodeURIComponent(jobId)}`, {
+      method: 'DELETE',
+      body: JSON.stringify({user_id: userId})
+    });
+    showStatus('pipelineStatus', 'success', 'Saved job archived.');
+    await loadPipeline();
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+function normaliseSavedJob(item) {
+  return {
+    ...item,
+    stage: 'saved',
+    record_type: 'saved_job',
+    sort_timestamp: item.created_at || item.posted_at || ''
+  };
+}
+
+function normaliseApplication(application) {
+  return {
+    ...application,
+    record_type: 'application',
+    sort_timestamp: application.last_activity_at || application.updated_at || application.created_at || ''
+  };
+}
+
+function selectedPipelineStage() {
+  const filter = document.getElementById('pipelineStageFilter');
+  return filter ? filter.value : 'all';
+}
+
+async function applyPipelineStageFilter() {
+  const selectedStage = selectedPipelineStage();
+  const visibleRows = selectedStage === 'all'
+    ? pipelineRecords
+    : pipelineRecords.filter(record => record.stage === selectedStage);
+
+  renderPipeline(visibleRows, selectedStage);
+  await loadPipelineLinkedRecords(visibleRows);
+
+  const modeLabel = pipelineViewMode === 'stale' ? 'stale application' : 'pipeline record';
+  const stageLabel = selectedStage === 'all' ? 'all stages' : `${selectedStage} stage`;
+  showStatus(
+    'pipelineStatus',
+    'success',
+    `✓ Showing ${visibleRows.length} of ${pipelineRecords.length} ${modeLabel}${pipelineRecords.length === 1 ? '' : 's'} for ${stageLabel}.`
+  );
+}
+
+async function loadPipeline() {
+  try {
+    requireUser();
+    pipelineViewMode = 'all';
+    showStatus('pipelineStatus', 'info', 'Loading saved jobs and applications...');
+
+    const [savedData, applicationData] = await Promise.all([
+      api(`/api/saved-jobs?user_id=${encodeURIComponent(userId)}&status=active`),
+      api(`/api/applications?user_id=${encodeURIComponent(userId)}`)
+    ]);
+
+    const applications = (applicationData.applications || []).map(normaliseApplication);
+    const applicationJobIds = new Set(applications.map(item => String(item.job_id)));
+    const savedJobs = (savedData.saved_jobs || [])
+      .filter(item => !applicationJobIds.has(String(item.job_id)))
+      .map(normaliseSavedJob);
+
+    pipelineRecords = [...savedJobs, ...applications].sort((left, right) =>
+      String(right.sort_timestamp || '').localeCompare(String(left.sort_timestamp || ''))
+    );
+
+    await applyPipelineStageFilter();
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+async function loadStale() {
+  try {
+    requireUser();
+    pipelineViewMode = 'stale';
+    showStatus('pipelineStatus', 'info', 'Loading stale applications...');
+    const data = await api(`/api/applications/stale?user_id=${encodeURIComponent(userId)}&days=14`);
+    pipelineRecords = (data.applications || []).map(normaliseApplication);
+    await applyPipelineStageFilter();
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+async function loadPipelineLinkedRecords(records) {
+  const applications = (records || []).filter(record =>
+    record.record_type === 'application' && record.application_id
+  );
+
+  await Promise.all(
+    applications.flatMap(application => [
+      loadInterviewNotes(String(application.application_id)),
+      loadJobMaterials(String(application.job_id), String(application.application_id))
+    ])
+  );
+}
+
+function applicationStageOptions(current) {
+  return ['saved', 'applied', 'interviewing', 'offer', 'rejected', 'withdrawn']
+    .map(stage => `<option value="${stage}" ${stage === current ? 'selected' : ''}>${stage}</option>`)
+    .join('');
+}
+
+function materialTypeOptions() {
+  return `
+    <option value="cover_letter">Cover letter</option>
+    <option value="resume_bullet">Resume bullet</option>
+    <option value="follow_up_email">Follow-up email</option>
+    <option value="other">Other</option>`;
+}
+
+function renderSavedPipelineRecord(item) {
+  const jobId = escapeHtml(item.job_id);
+  return `
+    <article class="job">
+      <h3>🔖 ${escapeHtml(item.title)} · ${escapeHtml(item.company)}</h3>
+      <div class="meta">
+        Current stage: <strong>saved</strong> |
+        📍 ${escapeHtml(item.location || 'Location not stated')}
+      </div>
+      <p class="muted">This job is bookmarked but an application has not been started.</p>
+      <a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener">View posting →</a>
+      <div class="record-actions">
+        <button onclick="startApplication('${jobId}')">✉️ Start application</button>
+        <button class="secondary" onclick="explainSavedJob('${jobId}')">🤖 Explain profile match</button>
+        <button class="danger" onclick="archiveSavedJob('${jobId}')">Archive</button>
+      </div>
+      <pre id="saved-explain-${jobId}" style="display:none;"></pre>
+    </article>`;
+}
+
+function renderApplicationPipelineRecord(application, stageEmoji) {
+  const applicationId = escapeHtml(application.application_id);
+  const jobId = escapeHtml(application.job_id);
+  return `
+    <article class="job">
+      <h3>${stageEmoji[application.stage] || '💾'} ${escapeHtml(application.title)} · ${escapeHtml(application.company)}</h3>
+      <div class="meta">
+        Current stage: <strong>${escapeHtml(application.stage)}</strong> |
+        Follow-up: ${escapeHtml(application.follow_up_date || 'not set')} |
+        Interview notes: <span id="note-count-${applicationId}">${Number(application.interview_note_count || 0)}</span> |
+        Materials: <span id="material-count-${applicationId}">${Number(application.material_count || 0)}</span>
+      </div>
+      <a href="${escapeHtml(safeUrl(application.url))}" target="_blank" rel="noopener">View posting →</a>
+
+      <div class="inline-fields">
+        <div class="form-group">
+          <label>Stage</label>
+          <select id="stage-${applicationId}">${applicationStageOptions(application.stage)}</select>
+        </div>
+        <div class="form-group">
+          <label>Follow-up date</label>
+          <input id="followup-${applicationId}" type="date" value="${escapeHtml(application.follow_up_date || '')}">
+        </div>
+        <div class="form-group wide">
+          <label>General application notes</label>
+          <textarea id="appnotes-${applicationId}" placeholder="Next action, recruiter response, application context...">${escapeHtml(application.notes || '')}</textarea>
+        </div>
+      </div>
+      <div class="record-actions">
+        <button onclick="updateApplication('${applicationId}')">💾 Update application</button>
+      </div>
+
+      <div class="linked-records">
+        <section class="linked-record-section">
+          <div class="linked-record-header">
+            <h4>📝 Interview notes</h4>
+            <span class="linked-record-count">Stored against this application</span>
+          </div>
+          <div id="note-list-${applicationId}"><p class="muted">Loading interview notes...</p></div>
+          <details>
+            <summary>Add an interview note</summary>
+            <div class="inline-fields">
+              <div class="form-group wide"><label>New interview note</label><textarea id="new-note-${applicationId}" placeholder="Record factual notes from the interview..."></textarea></div>
+              <div class="form-group"><label>Interview date</label><input id="interview-date-${applicationId}" type="date"></div>
+              <div class="form-group"><label>Follow-up date</label><input id="note-followup-${applicationId}" type="date"></div>
+            </div>
+            <button onclick="addInterviewNote('${applicationId}')">Add interview note</button>
+          </details>
+        </section>
+
+        <section class="linked-record-section">
+          <div class="linked-record-header">
+            <h4>📄 Application materials</h4>
+            <span class="linked-record-count">Stored against this job</span>
+          </div>
+          <div id="material-list-${applicationId}"><p class="muted">Loading application materials...</p></div>
+          <details>
+            <summary>Add approved application material</summary>
+            <div class="inline-fields">
+              <div class="form-group">
+                <label>Material type</label>
+                <select id="material-type-${applicationId}">${materialTypeOptions()}</select>
+              </div>
+              <div class="form-group wide">
+                <label>Content</label>
+                <textarea id="material-content-${applicationId}" placeholder="Paste the approved cover letter, resume bullet or follow-up draft..."></textarea>
+              </div>
+            </div>
+            <button onclick="saveMaterialForJob('${jobId}', '${applicationId}')">Save material</button>
+          </details>
+        </section>
+      </div>
+    </article>`;
+}
+
+function renderPipeline(rows, selectedStage = 'all') {
+  const container = document.getElementById('pipelineResults');
+  if (!rows?.length) {
+    const stageText = selectedStage === 'all' ? '' : ` at the ${escapeHtml(selectedStage)} stage`;
+    container.innerHTML = `<div class="empty-state"><p>No pipeline records${stageText}.</p></div>`;
+    return;
+  }
+
+  const stageEmoji = {
+    saved: '🔖',
+    applied: '✉️',
+    interviewing: '💬',
+    offer: '🎉',
+    rejected: '❌',
+    withdrawn: '↩️'
+  };
+
+  container.innerHTML = rows.map(record =>
+    record.record_type === 'saved_job'
+      ? renderSavedPipelineRecord(record)
+      : renderApplicationPipelineRecord(record, stageEmoji)
+  ).join('');
+}
+
+async function updateApplication(applicationId) {
+  try {
+    const stage = valueOf(`stage-${applicationId}`);
+    let confirmed = true;
+    if (['rejected', 'withdrawn'].includes(stage)) {
+      confirmed = confirm(`Move this application to ${stage}?`);
+      if (!confirmed) return;
+    }
+    await api(`/api/applications/${encodeURIComponent(applicationId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        user_id: userId,
+        stage,
+        follow_up_date: valueOf(`followup-${applicationId}`),
+        notes: valueOf(`appnotes-${applicationId}`),
+        confirmed
+      })
+    });
+    showStatus('pipelineStatus', 'success', 'Application updated.');
+    await loadPipeline();
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+async function loadInterviewNotes(applicationId) {
+  const container = document.getElementById(`note-list-${applicationId}`);
+  if (!container) return;
+  try {
+    const data = await api(`/api/applications/${encodeURIComponent(applicationId)}/interview-notes?user_id=${encodeURIComponent(userId)}`);
+    const count = document.getElementById(`note-count-${applicationId}`);
+    if (count) count.textContent = String(data.count || 0);
+    if (!data.count) {
+      container.innerHTML = '<p class="muted">No interview notes have been recorded for this application.</p>';
+      return;
+    }
+    container.innerHTML = data.interview_notes.map(note => `
+      <div class="linked-record-item">
+        <strong>${escapeHtml(note.interview_date || 'Interview date not set')}</strong>
+        <p>${escapeHtml(note.note_text)}</p>
+        ${note.follow_up_date ? `<p class="muted">Follow-up: ${escapeHtml(note.follow_up_date)}</p>` : ''}
+      </div>`).join('');
+  } catch (error) {
+    container.textContent = `Error: ${error.message}`;
+  }
+}
+
+async function addInterviewNote(applicationId) {
+  try {
+    const noteText = valueOf(`new-note-${applicationId}`).trim();
+    if (!noteText) throw new Error('Interview note text is required.');
+    await api(`/api/applications/${encodeURIComponent(applicationId)}/interview-notes`, {
+      method: 'POST',
+      body: JSON.stringify({
+        user_id: userId,
+        note_text: noteText,
+        interview_date: valueOf(`interview-date-${applicationId}`),
+        follow_up_date: valueOf(`note-followup-${applicationId}`)
+      })
+    });
+    document.getElementById(`new-note-${applicationId}`).value = '';
+    await loadInterviewNotes(applicationId);
+    showStatus('pipelineStatus', 'success', 'Interview note saved.');
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+function clearContactForm() {
+  ['contactId', 'contactName', 'contactCompany', 'contactRole', 'contactEmail', 'contactLinkedIn', 'contactNotes']
+    .forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.value = '';
+    });
+}
+
+async function loadContacts() {
+  try {
+    requireUser();
+    showStatus('contactsStatus', 'info', 'Loading contacts...');
+    const data = await api(`/api/contacts?user_id=${encodeURIComponent(userId)}`);
+    contactsCache = data.contacts || [];
+    showStatus('contactsStatus', 'success', `✓ ${data.count} contact${data.count === 1 ? '' : 's'}`);
+    const container = document.getElementById('contactsResults');
+    if (!contactsCache.length) {
+      container.innerHTML = '<div class="empty-state"><p>No contacts saved yet.</p></div>';
+      return;
+    }
+    container.innerHTML = contactsCache.map(contact => `
+      <article class="job">
+        <h3>🤝 ${escapeHtml(contact.name)}</h3>
+        <div class="meta">${escapeHtml(contact.role || 'Role not set')} · ${escapeHtml(contact.company || 'Company not set')}</div>
+        ${contact.email ? `<p>Email: ${escapeHtml(contact.email)}</p>` : ''}
+        ${contact.linkedin_url ? `<p><a href="${escapeHtml(safeUrl(contact.linkedin_url))}" target="_blank" rel="noopener">LinkedIn profile →</a></p>` : ''}
+        ${contact.notes ? `<p>${escapeHtml(contact.notes)}</p>` : ''}
+        <div class="record-actions">
+          <button class="secondary" onclick="editContact('${escapeHtml(contact.contact_id)}')">Edit</button>
+          <button class="danger" onclick="deleteContact('${escapeHtml(contact.contact_id)}')">Delete</button>
+        </div>
+      </article>`).join('');
+  } catch (error) {
+    showStatus('contactsStatus', 'error', error.message);
+  }
+}
+
+function editContact(contactId) {
+  const contact = contactsCache.find(item => String(item.contact_id) === String(contactId));
+  if (!contact) return;
+  document.getElementById('contactId').value = contact.contact_id;
+  document.getElementById('contactName').value = contact.name || '';
+  document.getElementById('contactCompany').value = contact.company || '';
+  document.getElementById('contactRole').value = contact.role || '';
+  document.getElementById('contactEmail').value = contact.email || '';
+  document.getElementById('contactLinkedIn').value = contact.linkedin_url || '';
+  document.getElementById('contactNotes').value = contact.notes || '';
+  window.scrollTo({top: document.getElementById('profileContacts').offsetTop, behavior: 'smooth'});
+}
+
+async function saveContact() {
+  try {
+    requireUser();
+    const contactId = valueOf('contactId');
+    const body = {
+      user_id: userId,
+      name: valueOf('contactName'),
+      company: valueOf('contactCompany'),
+      role: valueOf('contactRole'),
+      email: valueOf('contactEmail'),
+      linkedin_url: valueOf('contactLinkedIn'),
+      notes: valueOf('contactNotes')
+    };
+    await api(contactId ? `/api/contacts/${encodeURIComponent(contactId)}` : '/api/contacts', {
+      method: contactId ? 'PATCH' : 'POST',
+      body: JSON.stringify(body)
+    });
+    clearContactForm();
+    showStatus('contactsStatus', 'success', contactId ? 'Contact updated.' : 'Contact saved.');
+    await loadContacts();
+  } catch (error) {
+    showStatus('contactsStatus', 'error', error.message);
+  }
+}
+
+async function deleteContact(contactId) {
+  if (!confirm('Delete this contact?')) return;
+  try {
+    await api(`/api/contacts/${encodeURIComponent(contactId)}`, {
+      method: 'DELETE',
+      body: JSON.stringify({user_id: userId})
+    });
+    clearContactForm();
+    await loadContacts();
+  } catch (error) {
+    showStatus('contactsStatus', 'error', error.message);
+  }
+}
+
+async function loadJobMaterials(jobId, applicationId) {
+  const container = document.getElementById(`material-list-${applicationId}`);
+  if (!container) return;
+  try {
+    const data = await api(`/api/materials?user_id=${encodeURIComponent(userId)}&job_id=${encodeURIComponent(jobId)}`);
+    const count = document.getElementById(`material-count-${applicationId}`);
+    if (count) count.textContent = String(data.count || 0);
+    if (!data.count) {
+      container.innerHTML = '<p class="muted">No application materials have been saved for this job.</p>';
+      return;
+    }
+    container.innerHTML = data.materials.map(material => `
+      <div class="linked-record-item">
+        <strong>${escapeHtml(material.material_type.replaceAll('_', ' '))}</strong>
+        <pre>${escapeHtml(material.content)}</pre>
+        <div class="record-actions">
+          <button class="danger" onclick="deleteMaterial('${escapeHtml(material.material_id)}', '${escapeHtml(jobId)}', '${escapeHtml(applicationId)}')">Delete</button>
+        </div>
+      </div>`).join('');
+  } catch (error) {
+    container.textContent = `Error: ${error.message}`;
+  }
+}
+
+async function saveMaterialForJob(jobId, applicationId) {
+  try {
+    requireUser();
+    const content = valueOf(`material-content-${applicationId}`).trim();
+    if (!content) throw new Error('Application material content is required.');
+    await api('/api/materials', {
+      method: 'POST',
+      body: JSON.stringify({
+        user_id: userId,
+        job_id: jobId,
+        material_type: valueOf(`material-type-${applicationId}`),
+        content
+      })
+    });
+    document.getElementById(`material-content-${applicationId}`).value = '';
+    await loadJobMaterials(jobId, applicationId);
+    showStatus('pipelineStatus', 'success', 'Application material saved under this job.');
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+async function deleteMaterial(materialId, jobId, applicationId) {
+  if (!confirm('Delete this saved material?')) return;
+  try {
+    await api(`/api/materials/${encodeURIComponent(materialId)}`, {
+      method: 'DELETE',
+      body: JSON.stringify({user_id: userId})
+    });
+    await loadJobMaterials(jobId, applicationId);
+    showStatus('pipelineStatus', 'success', 'Application material deleted.');
+  } catch (error) {
+    showStatus('pipelineStatus', 'error', error.message);
+  }
+}
+
+async function initialiseApp() {
+  if (!userEmail) {
+    clearStoredUser();
+    userId = '';
+    userName = '';
+    switchTab('setup');
+    return;
+  }
+
+  try {
+    const user = await api('/api/session', {
+      method: 'POST',
+      body: JSON.stringify({email: userEmail})
+    });
+    await activateUser(user);
+
+    if (profileCompleteness < 30) {
+      switchTab('profile');
+      showStatus('profileStatus', 'info', `Welcome back. Your profile is ${profileCompleteness}% complete.`);
+    } else {
+      switchTab('search');
+      showStatus('searchStatus', 'info', 'Your saved profile has been loaded.');
+    }
+  } catch (error) {
+    clearStoredUser();
+    userId = '';
+    userName = '';
+    userEmail = '';
+    resetUserScopedState();
+    updateHeaderUserInfo();
+    switchTab('setup');
+    showStatus('sessionStatus', 'error', 'Your previous browser session could not be restored. Please sign in again.');
+  }
+}
+
+initialiseApp();
 </script>
 </body>
 </html>
