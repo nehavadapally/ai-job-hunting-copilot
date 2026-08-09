@@ -1,0 +1,148 @@
+\
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Job Hunting Copilot</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #f5f7fb; color: #172033; }
+    header { background: white; border-bottom: 1px solid #dce2ec; padding: 20px 5vw; }
+    main { max-width: 1180px; margin: 24px auto; padding: 0 20px 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(310px,1fr)); gap: 18px; }
+    .card { background: white; border: 1px solid #dce2ec; border-radius: 14px; padding: 18px; box-shadow: 0 4px 18px rgba(20,30,55,.05); }
+    label { display:block; font-size: .86rem; font-weight: 650; margin-top: 11px; }
+    input, textarea, select { width:100%; box-sizing:border-box; margin-top:5px; padding:10px; border:1px solid #cbd3df; border-radius:8px; }
+    textarea { min-height: 90px; resize: vertical; }
+    button { border:0; border-radius:8px; padding:10px 14px; margin-top:12px; background:#2457d6; color:white; cursor:pointer; font-weight:650; }
+    button.secondary { background:#58657a; }
+    .muted { color:#647087; font-size:.9rem; }
+    .status { margin-top:10px; white-space:pre-wrap; }
+    .job { border-top:1px solid #e4e8ef; padding:14px 0; }
+    .job:first-child { border-top:0; }
+    a { color:#2457d6; }
+    code { overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>AI Job Hunting Copilot</h1>
+  <p class="muted">Spark-ingested jobs, Lakebase vector search, application tracking and agent tools.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>1. Open workspace</h2>
+      <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
+      <label>Display name<input id="displayName" placeholder="Your name"></label>
+      <button onclick="openWorkspace()">Open workspace</button>
+      <div id="sessionStatus" class="status muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Build profile</h2>
+      <label>Headline<input id="headline" placeholder="Data engineer and analytics professional"></label>
+      <label>Summary<textarea id="summary"></textarea></label>
+      <label>Target roles<input id="targetRoles" placeholder="Data Engineer, Analytics Engineer"></label>
+      <label>Skills<input id="skills" placeholder="Python, Spark, Databricks, SQL"></label>
+      <label>Preferred locations<input id="locations" placeholder="London, Remote UK"></label>
+      <label>Work arrangement<select id="remotePreference"><option>any</option><option>remote</option><option>hybrid</option><option>onsite</option></select></label>
+      <label>Minimum salary<input id="salaryMin" type="number" min="0"></label>
+      <label>Currency<input id="salaryCurrency" value="GBP" maxlength="3"></label>
+      <label>Years of experience<input id="yearsExperience" type="number" min="0" step="0.5"></label>
+      <label>Resume / experience text<textarea id="resumeText"></textarea></label>
+      <button onclick="saveProfile()">Save profile</button>
+      <div id="profileStatus" class="status muted"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <h2>3. Find matching jobs</h2>
+    <label>Semantic request<textarea id="query" placeholder="Remote data engineering roles using Python, Spark and Databricks. Avoid roles requiring deep Kubernetes expertise."></textarea></label>
+    <div class="grid">
+      <label>Location filter<input id="searchLocation"></label>
+      <label>Top results<input id="topK" type="number" min="1" max="25" value="8"></label>
+    </div>
+    <label><input id="remoteOnly" type="checkbox" style="width:auto"> Remote only</label>
+    <button onclick="searchJobs()">Search jobs</button>
+    <div id="searchStatus" class="status muted"></div>
+    <div id="results"></div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <h2>4. Application pipeline</h2>
+    <button onclick="loadPipeline()">Refresh pipeline</button>
+    <button class="secondary" onclick="loadStale()">Show stale applications</button>
+    <div id="pipelineStatus" class="status muted"></div>
+    <div id="pipeline"></div>
+  </section>
+</main>
+<script>
+let userId = localStorage.getItem('jobCopilotUserId') || '';
+const text = id => document.getElementById(id).value;
+const show = (id, value) => document.getElementById(id).textContent = value;
+const api = async (url, options={}) => {
+  const response = await fetch(url, {headers:{'Content-Type':'application/json'}, ...options});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || data.message || 'Request failed');
+  return data;
+};
+function requireUser(){ if(!userId) throw new Error('Open a workspace first.'); }
+async function openWorkspace(){
+  try {
+    const data = await api('/api/session',{method:'POST',body:JSON.stringify({email:text('email'),display_name:text('displayName')})});
+    userId = data.user_id; localStorage.setItem('jobCopilotUserId', userId);
+    show('sessionStatus', `Active user ID: ${userId}`); await loadProfile();
+  } catch(e){ show('sessionStatus', e.message); }
+}
+async function loadProfile(){
+  if(!userId) return;
+  const p = await api(`/api/profile/${userId}`);
+  document.getElementById('headline').value=p.headline||'';
+  document.getElementById('summary').value=p.summary||'';
+  document.getElementById('targetRoles').value=(p.target_roles||[]).join(', ');
+  document.getElementById('skills').value=(p.skills||[]).join(', ');
+  document.getElementById('locations').value=(p.preferred_locations||[]).join(', ');
+  document.getElementById('remotePreference').value=p.remote_preference||'any';
+  document.getElementById('salaryMin').value=p.salary_min||'';
+  document.getElementById('salaryCurrency').value=p.salary_currency||'GBP';
+  document.getElementById('yearsExperience').value=p.years_experience||'';
+  document.getElementById('resumeText').value=p.resume_text||'';
+}
+async function saveProfile(){
+  try { requireUser();
+    const body={headline:text('headline'),summary:text('summary'),target_roles:text('targetRoles'),skills:text('skills'),preferred_locations:text('locations'),remote_preference:text('remotePreference'),salary_min:text('salaryMin'),salary_currency:text('salaryCurrency'),years_experience:text('yearsExperience'),resume_text:text('resumeText')};
+    await api(`/api/profile/${userId}`,{method:'POST',body:JSON.stringify(body)}); show('profileStatus','Profile saved and embedded.');
+  } catch(e){ show('profileStatus',e.message); }
+}
+async function searchJobs(){
+  try { requireUser(); show('searchStatus','Searching embedded job descriptions...');
+    const data=await api('/api/jobs/search',{method:'POST',body:JSON.stringify({user_id:userId,query:text('query'),location:text('searchLocation'),remote_only:document.getElementById('remoteOnly').checked,top_k:Number(text('topK'))})});
+    show('searchStatus',`${data.count} matches found.`);
+    document.getElementById('results').innerHTML=data.jobs.map(j=>`<article class="job"><h3>${j.title} · ${j.company}</h3><p>${j.location||'Remote'} | semantic ${j.semantic_score??'n/a'} | profile ${j.profile_score??'n/a'}</p><p>${(j.description||'').slice(0,500)}</p><a href="${j.url}" target="_blank" rel="noopener">Original posting</a><br><button onclick="saveJob('${j.job_id}')">Save</button> <button class="secondary" onclick="explainJob('${j.job_id}')">Explain</button><pre id="explain-${j.job_id}"></pre></article>`).join('');
+  } catch(e){ show('searchStatus',e.message); }
+}
+async function saveJob(jobId){
+  try { await api('/api/applications',{method:'POST',body:JSON.stringify({user_id:userId,job_id:jobId,stage:'saved'})}); await loadPipeline(); }
+  catch(e){ alert(e.message); }
+}
+async function explainJob(jobId){
+  try { const data=await api(`/api/jobs/${jobId}/explain?user_id=${encodeURIComponent(userId)}`); document.getElementById(`explain-${jobId}`).textContent=JSON.stringify(data,null,2); }
+  catch(e){ alert(e.message); }
+}
+async function loadPipeline(){
+  try { requireUser(); const data=await api(`/api/applications?user_id=${encodeURIComponent(userId)}`); show('pipelineStatus',`${data.count} tracked applications.`); renderPipeline(data.applications); }
+  catch(e){ show('pipelineStatus',e.message); }
+}
+async function loadStale(){
+  try { requireUser(); const data=await api(`/api/applications/stale?user_id=${encodeURIComponent(userId)}&days=14`); show('pipelineStatus',`${data.count} stale applications (14+ days).`); renderPipeline(data.applications); }
+  catch(e){ show('pipelineStatus',e.message); }
+}
+function renderPipeline(rows){
+  document.getElementById('pipeline').innerHTML=rows.map(a=>`<article class="job"><strong>${a.title} · ${a.company}</strong><p>Stage: ${a.stage} | Follow-up: ${a.follow_up_date||'not set'}</p><a href="${a.url}" target="_blank" rel="noopener">Posting</a></article>`).join('') || '<p>No tracked applications yet.</p>';
+}
+if(userId){ show('sessionStatus',`Active user ID: ${userId}`); loadProfile().catch(()=>{}); }
+</script>
+</body>
+</html>

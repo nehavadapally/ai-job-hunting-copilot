@@ -1,0 +1,5 @@
+fastmcp>=2.11.0,<3
+databricks-sdk>=0.118.0
+psycopg[binary]==3.2.9
+sentence-transformers==3.4.1
+numpy>=1.26.0

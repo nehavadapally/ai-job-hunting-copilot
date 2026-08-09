@@ -1,0 +1,41 @@
+# Deploy with: databricks bundle deploy -t dev
+# Run once with: databricks bundle run ingest_job_postings_embeddings_job -t dev
+resources:
+  jobs:
+    ingest_job_postings_embeddings_job:
+      name: "[${bundle.target}] Ingest Adzuna Jobs and Embeddings"
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "Europe/London"
+        pause_status: PAUSED
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      max_concurrent_runs: 1
+      job_clusters:
+        - job_cluster_key: default_cluster
+          new_cluster:
+            spark_version: "15.4.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            num_workers: 2
+            data_security_mode: SINGLE_USER
+      tasks:
+        - task_key: ingest_job_postings_embeddings
+          job_cluster_key: default_cluster
+          notebook_task:
+            notebook_path: ../notebooks/ingest_job_postings_embeddings.py
+            base_parameters:
+              bronze_table: "main.job_copilot.adzuna_bronze"
+              silver_table: "main.job_copilot.job_postings_silver"
+              country: "gb"
+              search_terms: "data analyst,data engineer,software engineer,project manager"
+              locations: "London"
+              pages_per_query: "2"
+              results_per_page: "50"
+              max_jobs: "500"
+              sort_by: "date"
+              what_exclude: ""
+              salary_min: ""
+              adzuna_secret_scope: "adzuna"
+              adzuna_app_id_secret_key: "app-id"
+              adzuna_app_key_secret_key: "app-key"
