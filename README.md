@@ -160,8 +160,8 @@ cells. The notebook:
 Default tables:
 
 ```text
-main.job_copilot.adzuna_bronze
-main.job_copilot.job_postings_silver
+data_expert.job_copilot.adzuna_bronze
+data_expert.job_copilot.job_postings_silver
 ```
 
 Default search configuration:

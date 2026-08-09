@@ -44,18 +44,32 @@ def healthz():
     return jsonify({"status": "ok"})
 
 
+# @app.errorhandler(Exception)
+# def handle_exception(error):
+#     logger.exception("Unhandled dashboard request error")
+#     status = getattr(error, "code", 500)
+#     if not isinstance(status, int):
+#         status = 500
+#     if status >= 500:
+#         message = "The job service is temporarily unavailable. Please refresh or try again later."
+#     else:
+#         message = str(error)
+#     return jsonify({"error": message}), status
+
 @app.errorhandler(Exception)
 def handle_exception(error):
-    logger.exception("Unhandled dashboard request error")
-    status = getattr(error, "code", 500)
-    if not isinstance(status, int):
-        status = 500
-    if status >= 500:
-        message = "The job service is temporarily unavailable. Please refresh or try again later."
-    else:
-        message = str(error)
-    return jsonify({"error": message}), status
+    import traceback
 
+    print("========== PROFILE ERROR ==========")
+    print(type(error).__name__)
+    print(str(error))
+    traceback.print_exc()
+    print("===================================")
+
+    return jsonify({
+        "error": type(error).__name__,
+        "message": str(error)
+    }), 500
 
 @app.get("/")
 def index():

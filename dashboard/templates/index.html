@@ -7,76 +7,236 @@
   <title>AI Job Hunting Copilot</title>
   <style>
     :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
     body { margin: 0; background: #f5f7fb; color: #172033; }
-    header { background: white; border-bottom: 1px solid #dce2ec; padding: 20px 5vw; }
-    main { max-width: 1180px; margin: 24px auto; padding: 0 20px 48px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(310px,1fr)); gap: 18px; }
-    .card { background: white; border: 1px solid #dce2ec; border-radius: 14px; padding: 18px; box-shadow: 0 4px 18px rgba(20,30,55,.05); }
-    label { display:block; font-size: .86rem; font-weight: 650; margin-top: 11px; }
-    input, textarea, select { width:100%; box-sizing:border-box; margin-top:5px; padding:10px; border:1px solid #cbd3df; border-radius:8px; }
-    textarea { min-height: 90px; resize: vertical; }
-    button { border:0; border-radius:8px; padding:10px 14px; margin-top:12px; background:#2457d6; color:white; cursor:pointer; font-weight:650; }
-    button.secondary { background:#58657a; }
-    .muted { color:#647087; font-size:.9rem; }
-    .status { margin-top:10px; white-space:pre-wrap; }
-    .job { border-top:1px solid #e4e8ef; padding:14px 0; }
-    .job:first-child { border-top:0; }
-    a { color:#2457d6; }
-    code { overflow-wrap:anywhere; }
+    header { background: white; border-bottom: 1px solid #dce2ec; padding: 24px 5vw; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    header h1 { margin: 0 0 8px 0; font-size: 1.75rem; }
+    header .user-info { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; font-size: 0.875rem; color: #047857; }
+    main { max-width: 900px; margin: 0 auto; padding: 32px 20px 48px; }
+    
+    /* Tab Navigation */
+    .tabs { display: flex; gap: 8px; border-bottom: 2px solid #e5e7eb; margin-bottom: 32px; overflow-x: auto; }
+    .tab { padding: 12px 20px; background: none; border: none; color: #647087; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+    .tab:hover { color: #2457d6; background: #f0f4ff; }
+    .tab.active { color: #2457d6; border-bottom-color: #2457d6; }
+    .tab-content { display: none; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* Cards */
+    .card { background: white; border: 1px solid #dce2ec; border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(20,30,55,.06); margin-bottom: 20px; }
+    .card h2 { margin: 0 0 8px 0; font-size: 1.25rem; }
+    .card .subtitle { color: #647087; font-size: 0.9rem; margin-bottom: 24px; }
+    
+    /* Form Grid */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .form-grid.two-col { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) { .form-grid.two-col { grid-template-columns: 1fr; } }
+    
+    /* Form Elements */
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #172033; }
+    label.core::after { content: ' *'; color: #2457d6; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd3df; border-radius: 8px; font-size: 0.9rem; transition: all 0.2s; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #2457d6; box-shadow: 0 0 0 3px rgba(36,87,214,0.1); }
+    textarea { min-height: 100px; resize: vertical; font-family: inherit; }
+    
+    /* Buttons */
+    .button-group { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    button { border: 0; border-radius: 8px; padding: 12px 24px; background: #2457d6; color: white; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+    button:hover { background: #1e4bb8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(36,87,214,0.25); }
+    button:active { transform: translateY(0); }
+    button.secondary { background: #f3f4f6; color: #374151; }
+    button.secondary:hover { background: #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    
+    /* Status Messages */
+    .status { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 0.9rem; }
+    .status.error { color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; }
+    .status.success { color: #065f46; background: #f0fdf4; border: 1px solid #86efac; }
+    .status.info { color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; }
+    
+    /* Jobs & Results */
+    .job { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+    .job h3 { margin: 0 0 8px 0; font-size: 1.1rem; color: #172033; }
+    .job .meta { color: #647087; font-size: 0.85rem; margin-bottom: 12px; }
+    .job .description { color: #374151; line-height: 1.5; margin-bottom: 12px; }
+    .job a { color: #2457d6; text-decoration: none; font-weight: 500; }
+    .job a:hover { text-decoration: underline; }
+    .job pre { background: #1f2937; color: #f3f4f6; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; }
+    
+    .required-note { color: #647087; font-size: 0.85rem; font-style: italic; padding: 12px; background: #f9fafb; border-radius: 6px; margin-bottom: 20px; }
+    .empty-state { text-align: center; padding: 48px 20px; color: #647087; }
+    .empty-state svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.3; }
   </style>
 </head>
 <body>
 <header>
-  <h1>AI Job Hunting Copilot</h1>
-  <p class="muted">Spark-ingested jobs, Lakebase vector search, application tracking and agent tools.</p>
+  <h1>🎯 AI Job Hunting Copilot</h1>
+  <p class="muted">Smart job matching powered by vector search and AI</p>
+  <div id="headerUserInfo" style="display:none; margin-top:12px;"></div>
 </header>
 <main>
-  <div class="grid">
-    <section class="card">
-      <h2>1. Open workspace</h2>
-      <label>Email<input id="email" type="email" placeholder="you@example.com"></label>
-      <label>Display name<input id="displayName" placeholder="Your name"></label>
-      <button onclick="openWorkspace()">Open workspace</button>
-      <div id="sessionStatus" class="status muted"></div>
-    </section>
-
-    <section class="card">
-      <h2>2. Build profile</h2>
-      <label>Headline<input id="headline" placeholder="Data engineer and analytics professional"></label>
-      <label>Summary<textarea id="summary"></textarea></label>
-      <label>Target roles<input id="targetRoles" placeholder="Data Engineer, Analytics Engineer"></label>
-      <label>Skills<input id="skills" placeholder="Python, Spark, Databricks, SQL"></label>
-      <label>Preferred locations<input id="locations" placeholder="London, Remote UK"></label>
-      <label>Work arrangement<select id="remotePreference"><option>any</option><option>remote</option><option>hybrid</option><option>onsite</option></select></label>
-      <label>Minimum salary<input id="salaryMin" type="number" min="0"></label>
-      <label>Currency<input id="salaryCurrency" value="GBP" maxlength="3"></label>
-      <label>Years of experience<input id="yearsExperience" type="number" min="0" step="0.5"></label>
-      <label>Resume / experience text<textarea id="resumeText"></textarea></label>
-      <button onclick="saveProfile()">Save profile</button>
-      <div id="profileStatus" class="status muted"></div>
-    </section>
+  <!-- Tab Navigation -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('setup')">👤 Setup</button>
+    <button class="tab" onclick="switchTab('profile')" id="profileTab">📝 Profile</button>
+    <button class="tab" onclick="switchTab('search')" id="searchTab">🔍 Search Jobs</button>
+    <button class="tab" onclick="switchTab('pipeline')" id="pipelineTab">📊 Pipeline</button>
   </div>
 
-  <section class="card" style="margin-top:18px">
-    <h2>3. Find matching jobs</h2>
-    <label>Semantic request<textarea id="query" placeholder="Remote data engineering roles using Python, Spark and Databricks. Avoid roles requiring deep Kubernetes expertise."></textarea></label>
-    <div class="grid">
-      <label>Location filter<input id="searchLocation"></label>
-      <label>Top results<input id="topK" type="number" min="1" max="25" value="8"></label>
+  <!-- Setup Tab -->
+  <div id="setup" class="tab-content active">
+    <div class="card">
+      <h2>Welcome! Let's get started</h2>
+      <p class="subtitle">Create your workspace to begin tracking your job search</p>
+      
+      <div class="form-grid two-col">
+        <div class="form-group">
+          <label>Email address</label>
+          <input id="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Display name</label>
+          <input id="displayName" placeholder="Your name">
+        </div>
+      </div>
+      
+      <div class="button-group">
+        <button onclick="openWorkspace()">Create workspace</button>
+      </div>
+      <div id="sessionStatus" class="status"></div>
     </div>
-    <label><input id="remoteOnly" type="checkbox" style="width:auto"> Remote only</label>
-    <button onclick="searchJobs()">Search jobs</button>
-    <div id="searchStatus" class="status muted"></div>
-    <div id="results"></div>
-  </section>
+  </div>
 
-  <section class="card" style="margin-top:18px">
-    <h2>4. Application pipeline</h2>
-    <button onclick="loadPipeline()">Refresh pipeline</button>
-    <button class="secondary" onclick="loadStale()">Show stale applications</button>
-    <div id="pipelineStatus" class="status muted"></div>
-    <div id="pipeline"></div>
-  </section>
+  <!-- Profile Tab -->
+  <div id="profile" class="tab-content">
+    <div class="card">
+      <h2>Build your profile</h2>
+      <p class="subtitle">Help the AI understand your background and preferences</p>
+      <div class="required-note">* Fill in at least one core field (marked with *) to create your profile</div>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="core">Professional headline</label>
+          <input id="headline" placeholder="e.g., Senior Data Engineer specializing in cloud analytics">
+        </div>
+        
+        <div class="form-group">
+          <label class="core">Summary</label>
+          <textarea id="summary" placeholder="Brief overview of your experience, expertise, and career goals..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label class="core">Target roles</label>
+          <input id="targetRoles" placeholder="e.g., Data Engineer, ML Engineer, Analytics Engineer">
+        </div>
+        
+        <div class="form-group">
+          <label class="core">Key skills</label>
+          <input id="skills" placeholder="e.g., Python, Spark, Databricks, SQL, AWS, Docker">
+        </div>
+        
+        <div class="form-group">
+          <label class="core">Resume / Experience</label>
+          <textarea id="resumeText" placeholder="Paste your resume or describe your professional experience, achievements, and technical background..."></textarea>
+        </div>
+      </div>
+      
+      <h3 style="margin-top:32px; margin-bottom:16px; font-size:1.1rem;">Job Preferences</h3>
+      
+      <div class="form-grid two-col">
+        <div class="form-group">
+          <label>Preferred locations</label>
+          <input id="locations" placeholder="e.g., London, Remote UK, Berlin">
+        </div>
+        
+        <div class="form-group">
+          <label>Work arrangement</label>
+          <select id="remotePreference">
+            <option value="any">Any arrangement</option>
+            <option value="remote">Remote only</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="onsite">On-site</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Minimum salary</label>
+          <input id="salaryMin" type="number" min="0" placeholder="e.g., 80000">
+        </div>
+        
+        <div class="form-group">
+          <label>Currency</label>
+          <input id="salaryCurrency" value="GBP" maxlength="3" placeholder="GBP">
+        </div>
+        
+        <div class="form-group">
+          <label>Years of experience</label>
+          <input id="yearsExperience" type="number" min="0" step="0.5" placeholder="e.g., 5">
+        </div>
+      </div>
+      
+      <div class="button-group">
+        <button onclick="saveProfile()">💾 Save profile</button>
+        <button class="secondary" onclick="switchTab('search')">Next: Search jobs →</button>
+      </div>
+      <div id="profileStatus" class="status"></div>
+    </div>
+  </div>
+
+  <!-- Search Jobs Tab -->
+  <div id="search" class="tab-content">
+    <div class="card">
+      <h2>Find matching jobs</h2>
+      <p class="subtitle">Describe what you're looking for and let AI find the best matches</p>
+      
+      <div class="form-group">
+        <label>What kind of role are you looking for?</label>
+        <textarea id="query" placeholder="e.g., Remote senior data engineering roles using Python, Spark and Databricks. Looking for companies with strong engineering culture. Avoid roles requiring deep Kubernetes or DevOps expertise."></textarea>
+      </div>
+      
+      <div class="form-grid two-col">
+        <div class="form-group">
+          <label>Location filter (optional)</label>
+          <input id="searchLocation" placeholder="e.g., London, San Francisco">
+        </div>
+        
+        <div class="form-group">
+          <label>Number of results</label>
+          <input id="topK" type="number" min="1" max="25" value="8">
+        </div>
+      </div>
+      
+      <div class="form-group" style="margin-top:12px;">
+        <label style="display:inline-flex; align-items:center; cursor:pointer;">
+          <input id="remoteOnly" type="checkbox" style="width:auto; margin-right:8px;"> 
+          <span>Show only remote positions</span>
+        </label>
+      </div>
+      
+      <div class="button-group">
+        <button onclick="searchJobs()">🔍 Search jobs</button>
+        <button class="secondary" onclick="clearResults()">Clear results</button>
+      </div>
+      <div id="searchStatus" class="status"></div>
+      <div id="results" style="margin-top:24px;"></div>
+    </div>
+  </div>
+
+  <!-- Pipeline Tab -->
+  <div id="pipeline" class="tab-content">
+    <div class="card">
+      <h2>Application pipeline</h2>
+      <p class="subtitle">Track your saved jobs and application progress</p>
+      
+      <div class="button-group">
+        <button onclick="loadPipeline()">🔄 Refresh</button>
+        <button class="secondary" onclick="loadStale()">⏰ Show stale (14+ days)</button>
+      </div>
+      <div id="pipelineStatus" class="status"></div>
+      <div id="pipelineResults" style="margin-top:24px;"></div>
+    </div>
+  </div>
 </main>
 <script>
 let userId = localStorage.getItem('jobCopilotUserId') || '';
@@ -88,13 +248,45 @@ const api = async (url, options={}) => {
   if (!response.ok) throw new Error(data.error || data.message || 'Request failed');
   return data;
 };
-function requireUser(){ if(!userId) throw new Error('Open a workspace first.'); }
+function requireUser(){ 
+  if(!userId) {
+    switchTab('setup');
+    throw new Error('Please create a workspace first.');
+  }
+}
+
+// Tab switching
+function switchTab(tabName) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(tabName).classList.add('active');
+  document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+}
 async function openWorkspace(){
   try {
+    const statusEl = document.getElementById('sessionStatus');
+    statusEl.className = 'status info';
+    statusEl.textContent = 'Creating workspace...';
     const data = await api('/api/session',{method:'POST',body:JSON.stringify({email:text('email'),display_name:text('displayName')})});
     userId = data.user_id; localStorage.setItem('jobCopilotUserId', userId);
-    show('sessionStatus', `Active user ID: ${userId}`); await loadProfile();
-  } catch(e){ show('sessionStatus', e.message); }
+    statusEl.className = 'status success';
+    statusEl.textContent = `✓ Workspace created successfully! User ID: ${userId}`;
+    updateHeaderUserInfo();
+    await loadProfile();
+    setTimeout(() => switchTab('profile'), 1500);
+  } catch(e){ 
+    const statusEl = document.getElementById('sessionStatus');
+    statusEl.className = 'status error';
+    statusEl.textContent = `✗ ${e.message}`; 
+  }
+}
+
+function updateHeaderUserInfo() {
+  if (userId) {
+    const info = document.getElementById('headerUserInfo');
+    info.style.display = 'block';
+    info.innerHTML = `<span class="user-info">✓ Active workspace: ${userId.substring(0,8)}...</span>`;
+  }
 }
 async function loadProfile(){
   if(!userId) return;
@@ -111,38 +303,177 @@ async function loadProfile(){
   document.getElementById('resumeText').value=p.resume_text||'';
 }
 async function saveProfile(){
-  try { requireUser();
+  try { 
+    requireUser();
+    
+    // Client-side validation
+    const headline = text('headline').trim();
+    const summary = text('summary').trim();
+    const targetRoles = text('targetRoles').trim();
+    const skills = text('skills').trim();
+    const resumeText = text('resumeText').trim();
+    
+    if (!headline && !summary && !targetRoles && !skills && !resumeText) {
+      const statusEl = document.getElementById('profileStatus');
+      statusEl.className = 'status error';
+      statusEl.textContent = '✗ Please fill in at least one core field (marked with *) to create your profile.';
+      return;
+    }
+    
+    const statusEl = document.getElementById('profileStatus');
+    statusEl.className = 'status info';
+    statusEl.textContent = 'Saving profile and generating embeddings...';
+    
     const body={headline:text('headline'),summary:text('summary'),target_roles:text('targetRoles'),skills:text('skills'),preferred_locations:text('locations'),remote_preference:text('remotePreference'),salary_min:text('salaryMin'),salary_currency:text('salaryCurrency'),years_experience:text('yearsExperience'),resume_text:text('resumeText')};
-    await api(`/api/profile/${userId}`,{method:'POST',body:JSON.stringify(body)}); show('profileStatus','Profile saved and embedded.');
-  } catch(e){ show('profileStatus',e.message); }
+    await api(`/api/profile/${userId}`,{method:'POST',body:JSON.stringify(body)}); 
+    
+    statusEl.className = 'status success';
+    statusEl.textContent = '✓ Profile saved successfully! Your profile has been vectorized and is ready for job matching.';
+  } catch(e){ 
+    const statusEl = document.getElementById('profileStatus');
+    statusEl.className = 'status error';
+    statusEl.textContent = `✗ ${e.message}`; 
+  }
 }
 async function searchJobs(){
-  try { requireUser(); show('searchStatus','Searching embedded job descriptions...');
+  try { 
+    requireUser(); 
+    const statusEl = document.getElementById('searchStatus');
+    statusEl.className = 'status info';
+    statusEl.textContent = '🔍 Searching job database with AI-powered matching...';
+    
     const data=await api('/api/jobs/search',{method:'POST',body:JSON.stringify({user_id:userId,query:text('query'),location:text('searchLocation'),remote_only:document.getElementById('remoteOnly').checked,top_k:Number(text('topK'))})});
-    show('searchStatus',`${data.count} matches found.`);
-    document.getElementById('results').innerHTML=data.jobs.map(j=>`<article class="job"><h3>${j.title} · ${j.company}</h3><p>${j.location||'Remote'} | semantic ${j.semantic_score??'n/a'} | profile ${j.profile_score??'n/a'}</p><p>${(j.description||'').slice(0,500)}</p><a href="${j.url}" target="_blank" rel="noopener">Original posting</a><br><button onclick="saveJob('${j.job_id}')">Save</button> <button class="secondary" onclick="explainJob('${j.job_id}')">Explain</button><pre id="explain-${j.job_id}"></pre></article>`).join('');
-  } catch(e){ show('searchStatus',e.message); }
+    
+    statusEl.className = 'status success';
+    statusEl.textContent = `✓ Found ${data.count} matching positions`;
+    
+    if (data.count === 0) {
+      document.getElementById('results').innerHTML = '<div class="empty-state"><p>No jobs found matching your criteria. Try adjusting your search parameters.</p></div>';
+      return;
+    }
+    
+    document.getElementById('results').innerHTML=data.jobs.map(j=>`
+      <article class="job">
+        <h3>${j.title} · ${j.company}</h3>
+        <div class="meta">
+          📍 ${j.location||'Remote'} | 🎯 Semantic: ${(j.semantic_score??0).toFixed(2)} | 👤 Profile: ${(j.profile_score??0).toFixed(2)}
+        </div>
+        <div class="description">${(j.description||'').slice(0,400)}${(j.description||'').length>400?'...':''}</div>
+        <div style="margin-top:12px;">
+          <a href="${j.url}" target="_blank" rel="noopener">View posting →</a>
+        </div>
+        <div class="button-group" style="margin-top:12px;">
+          <button onclick="saveJob('${j.job_id}')">💾 Save to pipeline</button>
+          <button class="secondary" onclick="explainJob('${j.job_id}')">🤖 Explain match</button>
+        </div>
+        <pre id="explain-${j.job_id}" style="display:none;"></pre>
+      </article>
+    `).join('');
+  } catch(e){ 
+    const statusEl = document.getElementById('searchStatus');
+    statusEl.className = 'status error';
+    statusEl.textContent = `✗ ${e.message}`; 
+  }
+}
+
+function clearResults() {
+  document.getElementById('results').innerHTML = '';
+  document.getElementById('searchStatus').textContent = '';
+  document.getElementById('searchStatus').className = 'status';
 }
 async function saveJob(jobId){
-  try { await api('/api/applications',{method:'POST',body:JSON.stringify({user_id:userId,job_id:jobId,stage:'saved'})}); await loadPipeline(); }
-  catch(e){ alert(e.message); }
+  try { 
+    await api('/api/applications',{method:'POST',body:JSON.stringify({user_id:userId,job_id:jobId,stage:'saved'})}); 
+    const btn = event.target;
+    btn.textContent = '✓ Saved!';
+    btn.style.background = '#047857';
+    setTimeout(() => {
+      btn.textContent = '💾 Save to pipeline';
+      btn.style.background = '';
+    }, 2000);
+  }
+  catch(e){ 
+    alert('✗ Error: ' + e.message); 
+  }
 }
 async function explainJob(jobId){
-  try { const data=await api(`/api/jobs/${jobId}/explain?user_id=${encodeURIComponent(userId)}`); document.getElementById(`explain-${jobId}`).textContent=JSON.stringify(data,null,2); }
-  catch(e){ alert(e.message); }
+  try { 
+    const pre = document.getElementById(`explain-${jobId}`);
+    if (pre.style.display === 'block') {
+      pre.style.display = 'none';
+      return;
+    }
+    pre.textContent = 'Loading explanation...';
+    pre.style.display = 'block';
+    const data=await api(`/api/jobs/${jobId}/explain?user_id=${encodeURIComponent(userId)}`); 
+    pre.textContent=JSON.stringify(data,null,2); 
+  }
+  catch(e){ 
+    document.getElementById(`explain-${jobId}`).textContent = 'Error: ' + e.message;
+  }
 }
 async function loadPipeline(){
-  try { requireUser(); const data=await api(`/api/applications?user_id=${encodeURIComponent(userId)}`); show('pipelineStatus',`${data.count} tracked applications.`); renderPipeline(data.applications); }
-  catch(e){ show('pipelineStatus',e.message); }
+  try { 
+    requireUser(); 
+    const statusEl = document.getElementById('pipelineStatus');
+    statusEl.className = 'status info';
+    statusEl.textContent = 'Loading applications...';
+    
+    const data=await api(`/api/applications?user_id=${encodeURIComponent(userId)}`); 
+    statusEl.className = 'status success';
+    statusEl.textContent = `✓ ${data.count} tracked application${data.count !== 1 ? 's' : ''}`;
+    renderPipeline(data.applications); 
+  }
+  catch(e){ 
+    const statusEl = document.getElementById('pipelineStatus');
+    statusEl.className = 'status error';
+    statusEl.textContent = `✗ ${e.message}`; 
+  }
 }
 async function loadStale(){
-  try { requireUser(); const data=await api(`/api/applications/stale?user_id=${encodeURIComponent(userId)}&days=14`); show('pipelineStatus',`${data.count} stale applications (14+ days).`); renderPipeline(data.applications); }
-  catch(e){ show('pipelineStatus',e.message); }
+  try { 
+    requireUser(); 
+    const statusEl = document.getElementById('pipelineStatus');
+    statusEl.className = 'status info';
+    statusEl.textContent = 'Loading stale applications...';
+    
+    const data=await api(`/api/applications/stale?user_id=${encodeURIComponent(userId)}&days=14`); 
+    statusEl.className = 'status success';
+    statusEl.textContent = `✓ ${data.count} stale application${data.count !== 1 ? 's' : ''} (14+ days)`;
+    renderPipeline(data.applications); 
+  }
+  catch(e){ 
+    const statusEl = document.getElementById('pipelineStatus');
+    statusEl.className = 'status error';
+    statusEl.textContent = `✗ ${e.message}`; 
+  }
 }
 function renderPipeline(rows){
-  document.getElementById('pipeline').innerHTML=rows.map(a=>`<article class="job"><strong>${a.title} · ${a.company}</strong><p>Stage: ${a.stage} | Follow-up: ${a.follow_up_date||'not set'}</p><a href="${a.url}" target="_blank" rel="noopener">Posting</a></article>`).join('') || '<p>No tracked applications yet.</p>';
+  if (!rows || rows.length === 0) {
+    document.getElementById('pipelineResults').innerHTML = '<div class="empty-state"><p>No tracked applications yet. Search for jobs and save them to your pipeline!</p></div>';
+    return;
+  }
+  
+  const stageEmoji = {saved:'💾',applied:'✉️',interview:'💬',offer:'🎉',rejected:'❌'};
+  document.getElementById('pipelineResults').innerHTML=rows.map(a=>`
+    <article class="job">
+      <h3>${stageEmoji[a.stage]||'💾'} ${a.title} · ${a.company}</h3>
+      <div class="meta">
+        Stage: <strong>${a.stage}</strong> | Follow-up: ${a.follow_up_date||'not set'}
+      </div>
+      <div style="margin-top:12px;">
+        <a href="${a.url}" target="_blank" rel="noopener">View posting →</a>
+      </div>
+    </article>
+  `).join('');
 }
-if(userId){ show('sessionStatus',`Active user ID: ${userId}`); loadProfile().catch(()=>{}); }
+// Initialize on page load
+if(userId){ 
+  updateHeaderUserInfo();
+  loadProfile().catch(()=>{}); 
+  // If user already has a session, skip setup tab
+  switchTab('profile');
+}
 </script>
 </body>
 </html>

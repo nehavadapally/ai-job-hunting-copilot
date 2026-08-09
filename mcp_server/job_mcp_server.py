@@ -13,6 +13,17 @@ from repositories import TraceRepository
 
 mcp = FastMCP("ai-job-hunting-copilot")
 
+@mcp.tool()
+def health() -> dict[str, str]:
+    """Confirm that the MCP server is running.
+
+    Returns:
+        A simple operational status that does not require Lakebase.
+    """
+    return {
+        "status": "ok",
+        "service": "ai-job-hunting-copilot",
+    }
 
 def traced(tool_name: str):
     """Log every tool outcome to Lakebase without exposing stack traces to users."""
@@ -286,13 +297,24 @@ def store_application_material(
 
 
 def main() -> None:
-    port = int(os.getenv("DATABRICKS_APP_PORT", "8000"))
+    """Start the MCP server using Databricks Apps' assigned port."""
+
+    port = int(
+        os.getenv(
+            "DATABRICKS_APP_PORT",
+            os.getenv("PORT", "8000"),
+        )
+    )
+
+    print(
+        f"Starting AI Job Hunting Copilot MCP server "
+        f"on 0.0.0.0:{port}"
+    )
+
     mcp.run(
         transport="http",
         host="0.0.0.0",
         port=port,
-        path="/mcp",
-        stateless_http=True,
     )
 
 
