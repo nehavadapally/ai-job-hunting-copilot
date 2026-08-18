@@ -5,8 +5,11 @@ Spark data pipeline, the Adzuna Jobs API, Lakebase vector search, a Databricks
 App frontend and a FastMCP agent tool server.
 
 APP: https://custom-app-7474643699530427.aws.databricksapps.com/
+
 Agent Chat: https://agent-job-hunt-7474643699530427.aws.databricksapps.com/
+
 GitHUB: https://github.com/nehavadapally/ai-job-hunting-copilot 
+
 Images: \evidence
 
 ## Why the repository is structured this way
